@@ -6,13 +6,15 @@ import type { ShoppingListLiveHandlers, ShoppingListLiveStatus } from "~/types/s
 // lines, their purchases (G7: the shop of a bought line) and the list row (the plan changed, or the list was rebuilt),
 // and the server sends each, once committed, on the list's private channel (`shopping-list.{id}`), which only members
 // of the plan's household may join. Each comes as Supabase Realtime sent it ({ eventType, new, old }), so the page
-// handles them as it did then.
+// handles them as it did then. A write that changes a list a lot (a rebuild) comes as one "refresh" instead, and the
+// page reads the list again.
 // Changes can be missed while the page is not subscribed (before the first subscription, while reconnecting, or while
 // a phone sleeps with the tab in the background), so the page catches up each time it subscribes and each time the tab
 // comes back. The channel is left when the page goes.
 const ITEM_EVENT = ".item";
 const PURCHASE_EVENT = ".purchase";
 const LIST_EVENT = ".list";
+const REFRESH_EVENT = ".refresh";
 
 export function useShoppingListLive(listId: () => string | null, handlers: ShoppingListLiveHandlers) {
   const page = usePage();
@@ -84,6 +86,7 @@ export function useShoppingListLive(listId: () => string | null, handlers: Shopp
       .listen(ITEM_EVENT, handleItemPayload)
       .listen(PURCHASE_EVENT, handlePurchasePayload)
       .listen(LIST_EVENT, handleListPayload)
+      .listen(REFRESH_EVENT, () => handlers.onCatchUp())
       .subscribed(() => {
         // A channel this page already let go of is not this page's status any more.
         if (channelName !== name) {

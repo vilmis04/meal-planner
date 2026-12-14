@@ -6,7 +6,8 @@
 // with the `service_role` role, which bypasses row level security, for scheduled work that acts for no one.
 //
 // Both settings are local to the transaction: they end with it, so a pooled connection never carries one person's
-// identity to the next request.
+// identity to the next request. Before the transaction ends, the changes it made to shopping lists are handed to
+// shoppinglive, which sends them once it commits.
 package rls
 
 import (
@@ -14,6 +15,8 @@ import (
 	"encoding/json"
 
 	"go.laravel.com/db"
+
+	"app/shoppinglive"
 )
 
 const (
@@ -70,6 +73,10 @@ func run(ctx context.Context, role string, claims map[string]string, fn func(con
 		}
 
 		if err := fn(ctx); err != nil {
+			return err
+		}
+
+		if err := shoppinglive.SendRecorded(ctx); err != nil {
 			return err
 		}
 
