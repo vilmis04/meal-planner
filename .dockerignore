@@ -1,9 +1,19 @@
 node_modules
-.nuxt
-.output
 .git
 .env
 .env.*
 !.env.example
 *.log
 coverage
+# Built inside the image
+/app
+/public/build
+/public/hot
+# Runtime files of a local run; the image starts with an empty storage/
+/storage/framework/*
+!/storage/framework/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/app/*
+!/storage/app/.gitkeep
+swap-review.md

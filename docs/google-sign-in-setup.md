@@ -1,62 +1,32 @@
 # Google sign-in setup
 
-"Continue with Google" uses Supabase's built-in Google provider. The app code needs no extra environment variables: the Google client ID and secret live in Supabase. Setup takes about 30 minutes and is free.
+"Continue with Google" is the app's own OAuth sign-in (`handlers/sociallogin`). It needs a Google OAuth client and two environment variables, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Without them the button does not work. Setup takes about 30 minutes and is free.
 
-Repeat step 2 for each Supabase instance (local, staging, production). One Google OAuth client can serve all of them.
+One Google OAuth client can serve every environment (local, staging, production): list each one's redirect URI.
 
-These steps were written without access to the live docs. Check menu names against [Supabase: Login with Google](https://supabase.com/docs/guides/auth/social-login/auth-google).
+These steps were written without access to the live Google docs. Check the menu names in the Google Cloud Console.
 
 ## 1. Google Cloud Console
 
 1. Open [console.cloud.google.com](https://console.cloud.google.com) and create or pick a project (e.g. "meal-planner").
-2. **Google Auth Platform → Branding**: app name "Meal Planner", user support email, developer contact email. Under **Authorized domains** add the app's domain and the Supabase domain (`<project-ref>.supabase.co`, or the self-hosted Supabase domain).
+2. **Google Auth Platform → Branding**: app name "Meal Planner", user support email, developer contact email. Under **Authorized domains** add the app's domain.
 3. **Audience**: user type **External**. While the status is **Testing**, only listed test users (up to 100) can sign in. Click **Publish app** to open sign-in to everyone.
 4. **Data access**: keep the default non-sensitive scopes `openid`, `.../auth/userinfo.email` and `.../auth/userinfo.profile`. They need no Google review. Adding a logo triggers brand verification, so skip it at first.
 5. **Clients → Create client → Web application**:
-   - Authorized JavaScript origins: `http://localhost:3000`, `https://<staging-domain>`, `https://<production-domain>`.
-   - Authorized redirect URIs: the Supabase callback, `https://<project-ref>.supabase.co/auth/v1/callback` (self-hosted: `https://<supabase-domain>/auth/v1/callback`; Supabase CLI locally: `http://127.0.0.1:54321/auth/v1/callback`).
+   - Authorized JavaScript origins: `http://localhost:8000`, `https://<staging-domain>`, `https://<production-domain>`.
+   - Authorized redirect URIs: `${APP_URL}/auth/google/callback` for each, e.g. `http://localhost:8000/auth/google/callback` and `https://<production-domain>/auth/google/callback`.
 6. Copy the **Client ID** and **Client secret**. Keep the secret in a password manager; never commit it.
 
-## 2. Supabase
+Moving from the Supabase version: the old client's redirect URI pointed at Supabase (`.../auth/v1/callback`). Add the new one to the same client; the client ID can stay, and the moved accounts keep their Google link (see the README, "Moving from Supabase").
 
-### Supabase cloud (dashboard)
+## 2. The app
 
-1. **Authentication → Sign In / Providers → Google**: enable it, paste the Client ID and Client secret, save.
-2. **Authentication → URL Configuration**:
-   - Site URL: the production app URL.
-   - Redirect URLs: `http://localhost:3000/auth/callback**`, `https://<staging-domain>/auth/callback**`, `https://<production-domain>/auth/callback**` (the `**` lets password reset links pass a `next` query; see [password-reset-setup.md](password-reset-setup.md)).
-
-### Self-hosted on Coolify
-
-Set these on the Supabase auth service, then restart the auth container:
-
-| Variable | Value |
-| --- | --- |
-| `GOTRUE_EXTERNAL_GOOGLE_ENABLED` | `true` |
-| `GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID` | Client ID from step 1 |
-| `GOTRUE_EXTERNAL_GOOGLE_SECRET` | Client secret from step 1 |
-| `GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI` | `https://<supabase-domain>/auth/v1/callback` |
-| `GOTRUE_SITE_URL` | production app URL |
-| `GOTRUE_URI_ALLOW_LIST` | comma-separated `.../auth/callback` URLs as above |
-
-### Supabase CLI locally (optional)
-
-In `supabase/config.toml`:
-
-```toml
-[auth.external.google]
-enabled = true
-client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
-secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
-```
-
-and add `http://localhost:3000/auth/callback` to `additional_redirect_urls` under `[auth]`.
+- **Coolify:** set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the application's environment variables and redeploy. `APP_URL` must be the public `https://` address, since the redirect URI is built from it.
+- **Locally:** put both in `.env`.
 
 ## 3. Check
 
-1. Open `/login`, click **Continue with Google** and pick a test user. You land on `/`.
-2. In Supabase **Authentication → Users** the user shows provider `google`.
-
-Google's consent screen says "continue to `<project-ref>.supabase.co`" until Supabase is served from a custom domain (a paid add-on on Supabase cloud; free when self-hosted on your own domain).
+1. Open `/login`, click **Continue with Google** and pick a test user. You land on `/` (or on the invite link you came from).
+2. A returning person is found by their Google account. A new Google account with an email that already has an account is linked to it (Google has verified the email); otherwise a new account is created, named after the Google profile.
 
 If something fails, the app returns to `/login?error=oauth` and shows "Signing in with Google did not work".

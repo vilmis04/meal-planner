@@ -21,9 +21,6 @@ node_modules
 # Unit test coverage report (npm run test:coverage)
 coverage
 
-# E2E run output (npm run e2e)
-/e2e/output
-
 # Logs
 logs
 *.log
@@ -38,5 +35,5 @@ logs
 .env.*
 !.env.example
 
-# Protein swap backfill report (./app swaps:generate)
+# Protein swap review report (./app swaps:generate --report swap-review.md; by default it goes to storage/app/)
 swap-review.md

@@ -1,0 +1,83 @@
+# The app on Coolify (Docker Compose build pack): one image, three services. PostgreSQL 16 is a separate Coolify
+# database resource, reached through DATABASE_URL. Give `app` and `reverb` their domains in Coolify (README,
+# "Deployment"); Coolify's proxy adds HTTPS in front of both.
+#
+# ${NAME:?} marks a variable Coolify asks for; ${NAME:-value} has a default.
+
+x-app-environment: &app-environment
+  APP_NAME: "Meal planner"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_KEY: ${APP_KEY:?}
+  APP_URL: ${APP_URL:?}
+  DATABASE_URL: ${DATABASE_URL:?}
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  SESSION_DRIVER: database
+  SESSION_LIFETIME: "43200"
+  CACHE_STORE: database
+  # Nothing is queued: mails and broadcasts are sent as they happen.
+  QUEUE_CONNECTION: sync
+  BCRYPT_ROUNDS: "12"
+  BROADCAST_CONNECTION: reverb
+  REVERB_APP_ID: ${REVERB_APP_ID:-meal-planner}
+  REVERB_APP_KEY: ${REVERB_APP_KEY:?}
+  REVERB_APP_SECRET: ${REVERB_APP_SECRET:?}
+  # The app publishes to Reverb inside the Compose network...
+  REVERB_HOST: reverb
+  REVERB_PORT: "8080"
+  REVERB_SCHEME: http
+  # ...and browsers reach it at its public domain, through Coolify's proxy.
+  REVERB_PUBLIC_HOST: ${REVERB_PUBLIC_HOST:?}
+  REVERB_PUBLIC_PORT: "443"
+  REVERB_PUBLIC_SCHEME: https
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+  MAIL_MAILER: ${MAIL_MAILER:-log}
+  MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-hello@example.com}
+  MAIL_FROM_NAME: "Meal planner"
+  RESEND_API_KEY: ${RESEND_API_KEY:-}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  GEMINI_MODEL: ${GEMINI_MODEL:-}
+
+services:
+  app:
+    build: .
+    image: meal-planner
+    # Migrations run before the server starts; Laravel locks the database while migrating.
+    command: ["sh", "-c", "./app migrate --force && exec ./app"]
+    environment: *app-environment
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  reverb:
+    # The same build as app (cached), so no service waits for another's image.
+    build: .
+    image: meal-planner
+    command: ["./app", "reverb:start"]
+    environment:
+      <<: *app-environment
+      REVERB_SERVER_HOST: 0.0.0.0
+      REVERB_SERVER_PORT: "8080"
+      # Only the app's own pages may open a connection.
+      REVERB_APP_ALLOWED_ORIGINS: ${REVERB_ALLOWED_ORIGINS:?}
+    expose:
+      - "8080"
+    healthcheck:
+      disable: true
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  scheduler:
+    build: .
+    image: meal-planner
+    # Runs the schedule every minute (commands/schedule.go): the hourly scheduled plans.
+    command: ["./app", "schedule:work"]
+    environment: *app-environment
+    healthcheck:
+      disable: true
+    depends_on:
+      - app
+    restart: unless-stopped

@@ -22,7 +22,8 @@ import (
 const (
 	// Two pairs at a time keeps within Gemini's free rate limits.
 	swapGenerationConcurrency = 2
-	defaultSwapReportPath     = "swap-review.md"
+	// storage/ is the one folder the app may write to in its container.
+	defaultSwapReportPath = "storage/app/swap-review.md"
 )
 
 // GenerateSwaps makes the protein swaps (D2) and their translations (X1c): for every recipe and each diet it conflicts
