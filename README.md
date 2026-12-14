@@ -58,7 +58,7 @@ The `Dockerfile` does the same in three stages and ships a small Alpine image ru
 1. **Server and project.** In Coolify, add the server (or use `localhost`), create a project (e.g. "Meal planner") and its `production` environment.
 2. **DNS.** Point two names at the server, e.g. `meals.example.com` (the app) and `ws.meals.example.com` (the websockets).
 3. **PostgreSQL.** In the project: **+ New → Database → PostgreSQL**, version **16** (image `postgres:16-alpine`), and start it. Copy its **internal** connection URL (`postgres://postgres:<password>@<container>:5432/postgres`); this is `DATABASE_URL`. Turn on its scheduled backups (**Backups**, e.g. daily, with S3 storage if you have one). Leave it unpublished: only the app reaches it.
-4. **Application.** **+ New → Public/Private Repository** (connect GitHub through a GitHub App for a private repository and automatic deploys), branch `main`, build pack **Docker Compose**, compose file `/docker-compose.yml`.
+4. **Application.** **+ New → Public/Private Repository** (connect GitHub through a GitHub App for a private repository and automatic deploys), branch `main`, build pack **Docker Compose**, compose file `/docker-compose.yml`. Then, under **Advanced → Docker compose**, turn on **Connect to predefined network**: a Compose application has a network of its own, and without this the services cannot reach the PostgreSQL database by its internal URL.
 5. **Domains.** In the application's services: `app` gets `https://meals.example.com:8000`, `reverb` gets `https://ws.meals.example.com:8080` (the port after the domain is the container port Coolify's proxy sends to; it adds HTTPS). `scheduler` has none.
 6. **Environment variables** (the application's **Environment Variables**; Coolify lists the required ones from the compose file):
 
@@ -86,7 +86,7 @@ Nothing else is configured: the schedule runs in the `scheduler` service (no Coo
 `scripts/migrate-from-supabase.sh` copies everything from the Supabase database into the new one in one transaction: accounts (with their password hashes, which the app checks as they are, and the Google identity, so Google sign-in finds the same account) and every table of the `public` schema. Run it once, after the first deploy (so the tables exist) and before anyone signs up; it refuses a database that already has accounts.
 
 1. Stop using the old app (or put it in maintenance), so nothing changes during the copy.
-2. Get the Supabase connection string (Supabase dashboard → **Connect** → direct connection or session pooler, port 5432) and the new database's URL. To reach the Coolify database from your computer, make it publicly available for the move (in the database's settings, with a public port) and turn that off afterwards, or run the script on the Coolify server itself.
+2. Get the Supabase connection string (Supabase dashboard → **Connect** → direct connection or session pooler, port 5432) and the new database's URL. To reach the Coolify database from your computer, make it publicly available for the move (in the database's settings, with a public port) and turn that off afterwards, or run the script on the Coolify server in a throwaway container on Coolify's network, where the internal URL works: `docker run --rm -it --network coolify -v "$PWD":/work -w /work postgres:16 bash`.
 3. With `psql` 16 or newer installed:
 
    ```bash
