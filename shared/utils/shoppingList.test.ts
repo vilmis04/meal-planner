@@ -18,7 +18,7 @@ import type {
   ShoppingListSwapItem,
 } from "./shoppingList.types";
 
-const MIGRATION_PATH = "supabase/migrations/20261114000000_create_shopping_lists.sql";
+const MIGRATION_PATH = "database/migrations/sql/20261114000000_create_shopping_lists.sql";
 // The quoted values of a check on `column`, e.g. "state in ('to_buy', 'have_at_home', 'bought')".
 const checkValuesRegex = (column: string): RegExp => new RegExp(`${column} in \\(([^)]*)\\)`);
 // A quoted SQL string, e.g. "'bought'".

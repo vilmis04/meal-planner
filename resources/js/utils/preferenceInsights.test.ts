@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import en from "../../i18n/locales/en.json";
-import lt from "../../i18n/locales/lt.json";
+import en from "../../../i18n/locales/en.json";
+import lt from "../../../i18n/locales/lt.json";
 import { getStillLikedMeals, preferenceInsightsSchema } from "./preferenceInsights";
 
 const SALMON_ID = "00000000-0000-4000-8000-0000000000e2";

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DeepReadonly } from "vue";
-import type { RouteLocationRaw } from "vue-router";
+import type { RouteLocationRaw } from "~/compat/route";
 import type { RecipeSummary } from "~/types/recipe.types";
 
 const props = defineProps<{ recipe: DeepReadonly<RecipeSummary>; to: RouteLocationRaw }>();

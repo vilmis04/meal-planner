@@ -6,7 +6,6 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const supabase = useSupabaseClient();
 const { isSubmitting, errorKey, submit } = useAuthForm();
 
 const email = ref(props.initialEmail ?? "");
@@ -21,13 +20,8 @@ async function handleSubmit(event: SubmitEventPromise) {
     return;
   }
 
-  // The link comes back to /auth/callback, which exchanges the PKCE code for a
-  // recovery session and then forwards to the new-password page.
-  const response = await submit(() =>
-    supabase.auth.resetPasswordForEmail(email.value, {
-      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
-    }),
-  );
+  // The emailed link opens the new-password page (/reset-password/{token}).
+  const response = await submit(() => sendPasswordResetLink(email.value));
 
   if (response) {
     isSent.value = true;

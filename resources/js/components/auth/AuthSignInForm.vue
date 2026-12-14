@@ -2,7 +2,6 @@
 import type { SubmitEventPromise } from "vuetify";
 
 const { t } = useI18n();
-const supabase = useSupabaseClient();
 const rules = useAuthFieldRules();
 const { isSubmitting, errorKey, submit } = useAuthForm();
 const nextPath = useAuthNextPath();
@@ -22,9 +21,7 @@ async function handleSubmit(event: SubmitEventPromise) {
     return;
   }
 
-  const response = await submit(() =>
-    supabase.auth.signInWithPassword({ email: email.value, password: password.value }),
-  );
+  const response = await submit(() => signInWithPassword({ email: email.value, password: password.value }));
 
   if (response) {
     await navigateTo(nextPath.value);

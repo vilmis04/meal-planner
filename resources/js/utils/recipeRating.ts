@@ -15,7 +15,7 @@ export const recipeRatingRowsSchema = z
   )
   .transform((rows) => Object.fromEntries(rows.map((row) => [row.recipe_id, row.rating])) as Record<string, RecipeRating>);
 
-// How each rating looks wherever it is shown. The colors are Vuetify theme colors (nuxt.config.ts).
+// How each rating looks wherever it is shown. The colors are Vuetify theme colors (resources/theme.ts).
 export const RECIPE_RATING_DISPLAY: Record<RecipeRating, { icon: string; color: string }> = {
   enjoy: { icon: "mdi-heart", color: "primary" },
   enjoy_less: { icon: "mdi-heart-half-full", color: "warning" },

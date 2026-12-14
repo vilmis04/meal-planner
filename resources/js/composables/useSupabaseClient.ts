@@ -1,5 +1,8 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { dataClient } from "~/compat/dataClient";
+import type { DataClient } from "~/compat/dataClient";
 
-export function useSupabaseClient(): SupabaseClient {
-  return useNuxtApp().$supabase as SupabaseClient;
+// The data gateway client, with the supabase-js query API the composables were written against. The name is kept
+// from the Supabase version so its many callers did not change.
+export function useSupabaseClient(): DataClient {
+  return dataClient;
 }

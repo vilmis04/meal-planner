@@ -12,7 +12,7 @@ const { t, locale, locales, localeProperties } = useI18n();
 const { changeLanguage } = useProfileSettings();
 const { show } = useAppSnackbar();
 
-// Locale names ("English", "Lietuvių") come from i18n.locales in nuxt.config.ts; each is written in its own language.
+// Locale names ("English", "Lietuvių") come from LOCALES in compat/i18n.ts; each is written in its own language.
 const options = computed(() =>
   locales.value.map(({ code, name, language }) => ({ code, label: name ?? code, language })),
 );

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RouteLocationRaw } from "vue-router";
+import type { RouteLocationRaw } from "~/compat/route";
 
 // "← Plans": back to the page this one belongs to, as a full touch target aligned with the page's text.
 defineProps<{ to: RouteLocationRaw; label: string }>();

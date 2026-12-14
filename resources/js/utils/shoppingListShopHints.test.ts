@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import en from "../../i18n/locales/en.json";
-import lt from "../../i18n/locales/lt.json";
+import en from "../../../i18n/locales/en.json";
+import lt from "../../../i18n/locales/lt.json";
 import { HAVE_AT_HOME_GROUP_KEY, getShoppingListView } from "#shared/utils/shoppingList";
 import type { ShoppingItem } from "#shared/utils/shoppingList.types";
 import { NO_SHOP_HINT_GROUP_KEY, SHOP_HINT_KINDS, getShoppingListShopGroups, shopHintsSchema } from "./shoppingListShopHints";

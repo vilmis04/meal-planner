@@ -2,13 +2,17 @@
 defineOptions({ name: "ProfilePage" });
 
 const { t } = useI18n();
-const supabase = useSupabaseClient();
 const { profile } = useProfile();
+const { show } = useAppSnackbar();
 
 useHead({ title: () => t("profile.pageTitle") });
 
 async function handleSignOut() {
-  await supabase.auth.signOut();
+  const { error } = await signOut();
+  if (error) {
+    show("auth.errors.generic", "error");
+    return;
+  }
   await navigateTo("/login");
 }
 </script>

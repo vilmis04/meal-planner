@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import en from "../../i18n/locales/en.json";
-import lt from "../../i18n/locales/lt.json";
+import en from "../../../i18n/locales/en.json";
+import lt from "../../../i18n/locales/lt.json";
 import {
   GENERATION_ERROR_KEY_BY_STATUS,
   GENERATION_FAILED_KEY,

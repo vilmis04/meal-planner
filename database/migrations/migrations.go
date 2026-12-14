@@ -10,7 +10,7 @@ import (
 	"go.laravel.com/cache"
 	"go.laravel.com/db"
 	"go.laravel.com/queue"
-	"go.laravel.com/session"
+	"go.laravel.com/schema"
 )
 
 // The schema as plain SQL files, one per change, in the order their names sort. They were written for Supabase and
@@ -21,10 +21,23 @@ var sqlFiles embed.FS
 
 // All lists every migration. Laravel runs them in name order, so the framework's own tables come first.
 var All = append([]db.Migration{
-	{Name: "0001_01_01_000001_create_sessions_table", Run: session.CreateTable},
+	{Name: "0001_01_01_000001_create_sessions_table", Run: createSessionsTable},
 	{Name: "0001_01_01_000002_create_cache_table", Run: cache.CreateTables},
 	{Name: "0001_01_01_000003_create_jobs_table", Run: queue.CreateTables},
 }, sqlMigrations()...)
+
+// createSessionsTable is the framework's sessions table (session.CreateTable) with the user's id as a uuid, the type
+// of auth.users.id, where the framework's has a bigint.
+func createSessionsTable(ctx context.Context) error {
+	return schema.Create(ctx, "sessions", func(table *schema.Blueprint) {
+		table.String("id").Primary()
+		table.UUID("user_id").Nullable().Index()
+		table.String("ip_address").Length(45).Nullable()
+		table.Text("user_agent").Nullable()
+		table.LongText("payload")
+		table.Timestamp("last_activity").Index()
+	})
+}
 
 func sqlMigrations() []db.Migration {
 	names, err := fs.Glob(sqlFiles, "sql/*.sql")

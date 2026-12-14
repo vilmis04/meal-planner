@@ -11,8 +11,8 @@ import { join } from "node:path";
 import type { SourceFile } from "./localeCheck.types";
 import { checkLayoutBreakpoints } from "./layoutBreakpointCheck";
 
-const SOURCE_DIR = "app";
-// Matches "app/pages/plans/index.vue" and "app/assets/css/tokens.css".
+const SOURCE_DIR = "resources/js";
+// Matches "pages/plans/index.vue" and "assets/css/tokens.css".
 const SOURCE_FILE_REGEX = /\.(?:vue|css)$/;
 
 const sourceFiles: SourceFile[] = readdirSync(SOURCE_DIR, { recursive: true, encoding: "utf8" })

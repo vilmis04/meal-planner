@@ -11,8 +11,8 @@ import { join } from "node:path";
 import type { SourceFile } from "./localeCheck.types";
 import { checkThemeColors } from "./themeColorCheck";
 
-const SOURCE_DIR = "app";
-// Matches "app/pages/login.vue", "app/utils/recipeRating.ts" and "app/assets/css/theme.css"; not "recipe.test.ts".
+const SOURCE_DIR = "resources/js";
+// Matches "pages/login.vue", "utils/recipeRating.ts" and "assets/css/theme.css"; not "recipe.test.ts".
 const SOURCE_FILE_REGEX = /(?<!\.test|\.d)\.(?:vue|ts|css)$/;
 
 const sourceFiles: SourceFile[] = readdirSync(SOURCE_DIR, { recursive: true, encoding: "utf8" })

@@ -1,23 +1,13 @@
 <script setup lang="ts">
 const { t } = useI18n();
-const supabase = useSupabaseClient();
 const nextPath = useAuthNextPath();
 const isRedirecting = ref(false);
 
-// Brings the user back to the page they came for, such as an invite link.
-const redirectTo = computed(() => {
-  const callback = `${window.location.origin}/auth/callback`;
-  return nextPath.value === "/" ? callback : `${callback}?next=${encodeURIComponent(nextPath.value)}`;
-});
-
-// In the browser this only builds the Supabase authorize URL and navigates to it;
-// failures come back later through /auth/callback, so there is no error to show here.
-async function handleClick() {
+// Leaves for Google and comes back to the page the user came for, such as an invite link. Failures come back as
+// /login?error=oauth, so there is no error to show here.
+function handleClick() {
   isRedirecting.value = true;
-  await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: { redirectTo: redirectTo.value },
-  });
+  signInWithGoogle(nextPath.value);
 }
 </script>
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-defineOptions({ name: "LoginPage" });
-definePageMeta({ layout: "auth" });
+import AuthLayout from "~/layouts/auth.vue";
+
+defineOptions({ name: "LoginPage", layout: AuthLayout });
 
 type AuthTab = "signIn" | "signUp";
 

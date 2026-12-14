@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// Must match i18n.locales in nuxt.config.ts and the profiles_locale_supported constraint.
+// Must match LOCALES in compat/i18n.ts and the profiles_locale_supported constraint.
 export const LOCALE_CODES = ["en", "lt"] as const;
 // Must match the profiles_theme_supported constraint.
 export const THEME_PREFERENCES = ["light", "dark", "system"] as const;

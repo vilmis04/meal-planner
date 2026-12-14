@@ -1,6 +1,7 @@
 <script setup lang="ts">
-defineOptions({ name: "ForgotPasswordPage" });
-definePageMeta({ layout: "auth" });
+import AuthLayout from "~/layouts/auth.vue";
+
+defineOptions({ name: "ForgotPasswordPage", layout: AuthLayout });
 
 const { t } = useI18n();
 const route = useRoute();

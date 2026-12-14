@@ -9,6 +9,7 @@ import (
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 
+	"app/appearance"
 	"app/commands"
 	"app/database/migrations"
 	"app/jobs"
@@ -35,6 +36,7 @@ func Options() laravel.Options {
 				Share:     share,
 				ErrorPage: "error",
 			})
+			m.Web.Append(appearance.RootView{})
 		},
 		Views: resources.Views,
 

@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { SubmitEventPromise } from "vuetify";
 
+const { token, email } = defineProps<{ token: string; email: string }>();
+
 const { t } = useI18n();
-const supabase = useSupabaseClient();
 const rules = useAuthFieldRules();
 const { isSubmitting, errorKey, submit } = useAuthForm();
 
@@ -15,8 +16,8 @@ async function handleSubmit(event: SubmitEventPromise) {
     return;
   }
 
-  // The recovery session from the reset link stays signed in, so the user lands home.
-  const response = await submit(() => supabase.auth.updateUser({ password: password.value }));
+  // Setting the password signs the user in, so they land home.
+  const response = await submit(() => resetPassword({ token, email, password: password.value }));
 
   if (response) {
     await navigateTo("/");

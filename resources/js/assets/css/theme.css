@@ -1,5 +1,5 @@
 /*
- * Colors are defined once, in the Vuetify theme in nuxt.config.ts. Vuetify writes the
+ * Colors are defined once, in the Vuetify themes in resources/theme.ts. Vuetify writes the
  * active theme to :root as RGB triplets (--v-theme-primary: 11,107,67), so these aliases
  * follow light/dark switching without being repeated per theme.
  */

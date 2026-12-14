@@ -69,7 +69,6 @@ async function handleAccept(isLeavingCurrent: boolean) {
   isJoining.value = false;
 
   if (outcome.isJoined) {
-    clearNuxtData(previewKey);
     show("household.join.joined", "success");
     await navigateTo("/household");
     return;

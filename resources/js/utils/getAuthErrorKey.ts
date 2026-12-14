@@ -1,8 +1,9 @@
-import type { AuthError } from "@supabase/supabase-js";
+import type { AuthError } from "~/utils/authRequests";
 
 const GENERIC_AUTH_ERROR_KEY = "auth.errors.generic";
 
-// Codes from https://supabase.com/docs/guides/auth/debugging/error-codes
+// Supabase Auth's codes (https://supabase.com/docs/guides/auth/debugging/error-codes), which the server's sign-in
+// endpoints answer with too (handlers/authjson). Some only Supabase sent; they stay for the messages they map to.
 const ERROR_KEY_BY_CODE: Partial<Record<string, string>> = {
   invalid_credentials: "auth.errors.invalidCredentials",
   user_already_exists: "auth.errors.userAlreadyExists",

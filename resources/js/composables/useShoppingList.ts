@@ -4,12 +4,10 @@ import type { ShoppingListLoadResult } from "~/types/shoppingList.types";
 // row level security shows the lists of plans the viewer can open only.
 export function useShoppingList() {
   const supabase = useSupabaseClient();
-  // Forwards the visitor's cookies when the page renders on the server, so the route knows who is asking.
-  const requestFetch = useRequestFetch();
 
   // Resolves to false when the list could not be brought up to date; the stored list is still shown then.
   const refresh = async (planId: string): Promise<boolean> => {
-    const response = await requestFetch(`/api/plans/${planId}/shopping-list`, { method: "POST", retry: 0 }).catch(
+    const response = await $fetch(`/api/plans/${planId}/shopping-list`, { method: "POST", retry: 0 }).catch(
       (error: unknown) => {
         console.error("Bringing the shopping list up to date failed", error);
         return null;

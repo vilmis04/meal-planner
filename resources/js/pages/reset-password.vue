@@ -1,6 +1,10 @@
 <script setup lang="ts">
-defineOptions({ name: "ResetPasswordPage" });
-definePageMeta({ layout: "auth" });
+import AuthLayout from "~/layouts/auth.vue";
+
+defineOptions({ name: "ResetPasswordPage", layout: AuthLayout });
+
+// From the emailed link, which the server checked before showing this page.
+const { token, email } = defineProps<{ token: string; email: string }>();
 
 const { t } = useI18n();
 
@@ -12,7 +16,7 @@ useHead({ title: () => t("auth.resetPassword.pageTitle") });
     <div :class="$style.body">
       <h2 :class="$style.title">{{ t("auth.resetPassword.title") }}</h2>
       <p :class="$style.hint">{{ t("auth.resetPassword.hint") }}</p>
-      <AuthResetPasswordForm />
+      <AuthResetPasswordForm :token="token" :email="email" />
     </div>
   </v-card>
 </template>

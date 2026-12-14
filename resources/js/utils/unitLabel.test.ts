@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import enMessages from "../../i18n/locales/en.json";
-import ltMessages from "../../i18n/locales/lt.json";
+import enMessages from "../../../i18n/locales/en.json";
+import ltMessages from "../../../i18n/locales/lt.json";
 import { getUnitLabelKey } from "./unitLabel";
 
 // Every unit the seeded recipes write (recipe_ingredients.unit) and the shopping list form offers.

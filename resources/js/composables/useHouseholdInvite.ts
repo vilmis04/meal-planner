@@ -3,7 +3,6 @@ import type { InviteActionResult, LiveInvite } from "~/types/household-invite.ty
 // The invite card on /household: the household's live link, created and revoked by any member.
 export function useHouseholdInvite() {
   const supabase = useSupabaseClient();
-  const requestUrl = useRequestURL();
   const invite = useState<LiveInvite | null>("household-invite", () => null);
   // Only known right after creating the invite: the database keeps a hash, so a reload cannot show it again.
   const inviteLink = useState<string | null>("household-invite-link", () => null);
@@ -41,7 +40,7 @@ export function useHouseholdInvite() {
     }
 
     invite.value = { expiresAt: created.data.expiresAt };
-    inviteLink.value = `${requestUrl.origin}${getJoinPath(created.data.token)}`;
+    inviteLink.value = `${window.location.origin}${getJoinPath(created.data.token)}`;
     loadFailed.value = false;
     return { isDone: true };
   };

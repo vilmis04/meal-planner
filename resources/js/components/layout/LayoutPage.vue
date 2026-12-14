@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RouteLocationRaw } from "vue-router";
+import type { RouteLocationRaw } from "~/compat/route";
 import type { PageWidth } from "~/types/layout.types";
 
 // Every page's container (X4): one column on phones, centred at a width that suits the page from tablets up.

@@ -8,7 +8,7 @@
  */
 
 // The language recipe content is written in, and the fallback for a missing translation. The translation tables allow
-// the app's languages (nuxt.config.ts): their *_locale_supported checks list 'lt' and 'en'.
+// the app's languages (LOCALES in resources/js/compat/i18n.ts): their *_locale_supported checks list 'lt' and 'en'.
 export const CONTENT_SOURCE_LOCALE = "lt";
 
 // The row in the active language, else the Lithuanian one; undefined only when neither exists.

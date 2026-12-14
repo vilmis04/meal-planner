@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import en from "../../i18n/locales/en.json";
-import lt from "../../i18n/locales/lt.json";
+import en from "../../../i18n/locales/en.json";
+import lt from "../../../i18n/locales/lt.json";
 import {
   SHOPPING_ITEM_ERROR_KEY_BY_MESSAGE,
   SHOPPING_ITEM_SAVE_FAILED_KEY,

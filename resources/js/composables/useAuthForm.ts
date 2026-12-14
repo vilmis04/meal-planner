@@ -1,14 +1,10 @@
-import type { AuthError } from "@supabase/supabase-js";
-
-interface AuthResponse {
-  error: AuthError | null;
-}
+import type { AuthResponse } from "~/utils/authRequests";
 
 export function useAuthForm() {
   const isSubmitting = ref(false);
   const errorKey = ref<string | null>(null);
 
-  // Resolves to the response on success and to null when Supabase returned an error.
+  // Resolves to the response on success and to null when the server answered an error.
   async function submit<TResponse extends AuthResponse>(
     action: () => Promise<TResponse>,
   ): Promise<TResponse | null> {

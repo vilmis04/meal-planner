@@ -2,7 +2,6 @@
 import type { SubmitEventPromise } from "vuetify";
 
 const { t } = useI18n();
-const supabase = useSupabaseClient();
 const rules = useAuthFieldRules();
 const { isSubmitting, errorKey, submit } = useAuthForm();
 const nextPath = useAuthNextPath();
@@ -10,31 +9,19 @@ const nextPath = useAuthNextPath();
 const email = ref("");
 const password = ref("");
 const confirmPassword = ref("");
-// Only true if the Supabase project requires email confirmation, which this app expects to be off.
-const isSignInNeeded = ref(false);
 
+// A new account is signed in at once: no email confirmation is asked for.
 async function handleSubmit(event: SubmitEventPromise) {
-  isSignInNeeded.value = false;
-
   const { valid } = await event;
   if (!valid) {
     return;
   }
 
-  const response = await submit(() =>
-    supabase.auth.signUp({ email: email.value, password: password.value }),
-  );
+  const response = await submit(() => signUp({ email: email.value, password: password.value }));
 
-  if (!response) {
-    return;
-  }
-
-  if (response.data.session) {
+  if (response) {
     await navigateTo(nextPath.value);
-    return;
   }
-
-  isSignInNeeded.value = true;
 }
 </script>
 
@@ -55,9 +42,6 @@ async function handleSubmit(event: SubmitEventPromise) {
     />
     <v-alert v-if="errorKey" type="error" variant="tonal" density="compact">
       {{ t(errorKey) }}
-    </v-alert>
-    <v-alert v-if="isSignInNeeded" type="info" variant="tonal" density="compact">
-      {{ t("auth.signUp.signInToContinue") }}
     </v-alert>
     <v-btn type="submit" color="primary" size="large" block :loading="isSubmitting">
       {{ t("auth.signUp.submit") }}

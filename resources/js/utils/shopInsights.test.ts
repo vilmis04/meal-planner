@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import en from "../../i18n/locales/en.json";
-import lt from "../../i18n/locales/lt.json";
+import en from "../../../i18n/locales/en.json";
+import lt from "../../../i18n/locales/lt.json";
 import { INSIGHT_RANGES } from "./insightRange";
 import { getShopInsightsView, shopInsightsSchema } from "./shopInsights";
 
