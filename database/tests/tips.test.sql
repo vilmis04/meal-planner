@@ -65,7 +65,7 @@ create temporary table tags_before as
   select 'tip' as kind, id, tags from public.tips
   union all select 'ingredient', id, tip_tags from public.ingredients;
 set local client_min_messages = warning;
-\ir ../migrations/20261127000000_add_tip_matching.sql
+\ir ../migrations/sql/20261127000000_add_tip_matching.sql
 select set_eq(
   $$ select 'tip' as kind, id, tags from public.tips union all select 'ingredient', id, tip_tags from public.ingredients $$,
   $$ select kind, id, tags from tags_before $$,

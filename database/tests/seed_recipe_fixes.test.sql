@@ -164,7 +164,7 @@ from public.recipes recipe
 join public.recipe_ingredients ingredient on ingredient.recipe_id = recipe.id and ingredient.position = 1
 where recipe.meal_type = 'breakfast' and recipe.name = 'Plakti kiaušiniai su feta';
 
-\ir ../migrations/20261128000000_fix_seeded_recipe_contents.sql
+\ir ../migrations/sql/20261128000000_fix_seeded_recipe_contents.sql
 
 select results_eq(
   $$ select recipe.id, ingredient.id

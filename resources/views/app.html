@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{.Data.lang}}" data-theme="{{.Data.theme}}" data-theme-preference="{{.Data.themePreference}}" style="color-scheme: {{.Data.theme}}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="/favicon.ico">
+        <script nonce="{{cspNonce}}">
+            // "system" follows the OS before the first paint, so the canvas never flashes the other theme.
+            (function (root) {
+                if (root.dataset.themePreference !== "system") return;
+                var systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                root.dataset.theme = systemTheme;
+                root.style.colorScheme = systemTheme;
+                document.cookie = "theme-system=" + systemTheme + "; path=/; max-age=31536000; samesite=lax";
+            })(document.documentElement);
+        </script>
+        {{vite "resources/js/app.ts"}}
+        {{.Head}}
+    </head>
+    <body>
+        {{.Body}}
+    </body>
+</html>
