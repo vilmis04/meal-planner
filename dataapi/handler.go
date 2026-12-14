@@ -48,8 +48,33 @@ func runAsUser(r *web.Request, answer func(context.Context) Result) Result {
 // AsUser answers in a transaction of its own as the given user, which an error answer rolls back, as one PostgREST
 // request did.
 func AsUser(ctx context.Context, userID string, answer func(context.Context) Result) Result {
+	return answerIn(ctx, answer, func(ctx context.Context, fn func(context.Context) error) error {
+		return rls.AsUser(ctx, userID, fn)
+	})
+}
+
+// AsService answers as AsUser does, as the service role, which row level security does not limit.
+func AsService(ctx context.Context, answer func(context.Context) Result) Result {
+	return answerIn(ctx, answer, rls.AsService)
+}
+
+// As answers as the given user, or as the service role when userID is empty: the stores serve people and the
+// scheduled plans command alike.
+func As(ctx context.Context, userID string, answer func(context.Context) Result) Result {
+	if userID == "" {
+		return AsService(ctx, answer)
+	}
+
+	return AsUser(ctx, userID, answer)
+}
+
+func answerIn(
+	ctx context.Context,
+	answer func(context.Context) Result,
+	transaction func(context.Context, func(context.Context) error) error,
+) Result {
 	var result Result
-	err := rls.AsUser(ctx, userID, func(ctx context.Context) error {
+	err := transaction(ctx, func(ctx context.Context) error {
 		result = answer(ctx)
 		if result.Error != nil {
 			return errRolledBack

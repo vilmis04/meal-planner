@@ -37,6 +37,15 @@ var dietLadder = []struct {
 	{"full", []Protein{"other_meat"}},
 }
 
+// Diets are the diets of the ladder, from the strictest.
+var Diets = func() []Diet {
+	diets := make([]Diet, 0, len(dietLadder))
+	for _, step := range dietLadder {
+		diets = append(diets, step.diet)
+	}
+	return diets
+}()
+
 func AllowedProteins(diet Diet) []Protein {
 	var allowed []Protein
 	for _, step := range dietLadder {

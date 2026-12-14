@@ -34,6 +34,9 @@ type foreignKey struct {
 	columns    []string
 	refTable   string
 	refColumns []string
+	// The key's columns are also the referencing table's primary key or a unique key, so each referenced row has at
+	// most one: PostgREST embeds such a one-to-one relationship as an object from either side.
+	isUnique bool
 }
 
 type function struct {
@@ -88,6 +91,7 @@ type foreignKeyRow struct {
 	Columns    []string `db:"columns"`
 	RefTable   string   `db:"ref_table"`
 	RefColumns []string `db:"ref_columns"`
+	IsUnique   bool     `db:"is_unique"`
 }
 
 type functionRow struct {
@@ -118,7 +122,11 @@ func readSchema(ctx context.Context) (*schema, error) {
 		       array(select a.attname::text from unnest(con.conkey) with ordinality k(attnum, position)
 		             join pg_attribute a on a.attrelid = con.conrelid and a.attnum = k.attnum order by k.position) as columns,
 		       array(select a.attname::text from unnest(con.confkey) with ordinality k(attnum, position)
-		             join pg_attribute a on a.attrelid = con.confrelid and a.attnum = k.attnum order by k.position) as ref_columns
+		             join pg_attribute a on a.attrelid = con.confrelid and a.attnum = k.attnum order by k.position) as ref_columns,
+		       exists(select 1 from pg_constraint u
+		              where u.conrelid = con.conrelid and u.contype in ('p', 'u')
+		                and (select array_agg(x order by x) from unnest(u.conkey) x)
+		                  = (select array_agg(x order by x) from unnest(con.conkey) x)) as is_unique
 		from pg_constraint con
 		join pg_class src on src.oid = con.conrelid
 		join pg_class ref on ref.oid = con.confrelid
@@ -161,6 +169,7 @@ func readSchema(ctx context.Context) (*schema, error) {
 	for _, row := range foreignKeys {
 		loaded.foreignKeys = append(loaded.foreignKeys, foreignKey{
 			name: row.Name, table: row.TableName, columns: row.Columns, refTable: row.RefTable, refColumns: row.RefColumns,
+			isUnique: row.IsUnique,
 		})
 	}
 	for _, row := range functions {

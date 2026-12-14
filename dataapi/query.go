@@ -99,6 +99,11 @@ func Run(ctx context.Context, query Query) Result {
 	return requestFailure("unknown method %q", query.Method)
 }
 
+// Read runs one select as the given user (the service role when userID is empty) and decodes its rows.
+func Read[T any](ctx context.Context, userID string, query Query) (T, error) {
+	return Rows[T](As(ctx, userID, func(ctx context.Context) Result { return Run(ctx, query) }))
+}
+
 // Rows decodes a successful result's data, or returns its error.
 func Rows[T any](result Result) (T, error) {
 	var rows T
@@ -433,7 +438,7 @@ func (b *builder) embed(parent *table, parentAlias string, item selectItem, filt
 	from := fmt.Sprintf("from public.%s %s%s", quoteIdentifier(related.name), alias, whereClause(where))
 	condition := "exists (select 1 " + from + ")"
 
-	if isToOne {
+	if isToOne || relationship.isUnique {
 		return fmt.Sprintf("(select row_to_json(s) from (select %s %s limit 1) s)", list, from), condition, nil
 	}
 
