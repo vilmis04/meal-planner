@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// Error messages raised by accept_household_invite() (supabase/migrations/20261023000000_add_household_invites.sql).
+// Error messages raised by accept_household_invite() (database/migrations/sql/20261023000000_add_household_invites.sql).
 export const INVITE_NOT_FOUND_ERROR = "invite_not_found";
 export const INVITE_USED_ERROR = "invite_used";
 export const INVITE_REVOKED_ERROR = "invite_revoked";

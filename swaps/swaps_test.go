@@ -10,7 +10,7 @@ import (
 )
 
 // testdata/source_hash_golden.json holds seeded recipes (and one with HTML characters and a tiny amount) with the
-// hash server/utils/proteinSwapService.ts computed: stored swaps stay fresh only if the port hashes the same.
+// hash the Nuxt server's proteinSwapService.ts computed: stored swaps stay fresh only if the port hashes the same.
 func TestSourceHashMatchesTheTypeScript(t *testing.T) {
 	data, err := os.ReadFile("testdata/source_hash_golden.json")
 	if err != nil {

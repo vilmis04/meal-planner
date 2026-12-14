@@ -7,7 +7,7 @@ import type {
   ShoppingListShopGroupKey,
 } from "~/types/shoppingList.types";
 
-// The hints get_shopping_list_shop_hints() gives (supabase/migrations/20261122000000_add_shopping_list_shop_hints.sql):
+// The hints get_shopping_list_shop_hints() gives (database/migrations/sql/20261122000000_add_shopping_list_shop_hints.sql):
 // "usually" when one shop has more than half of the item's recent purchases, else "last", the most recent one's shop.
 export const SHOP_HINT_KINDS = ["usually", "last"] as const;
 // The group of lines without a hint when the list is grouped by recommended shop, after the shops' groups.

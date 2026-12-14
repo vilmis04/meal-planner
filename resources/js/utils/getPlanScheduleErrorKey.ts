@@ -1,6 +1,6 @@
 export const PLAN_SCHEDULE_SAVE_FAILED_KEY = "plan.schedule.errors.saveFailed";
 
-// Messages raised by save_plan_schedule() (supabase/migrations/20261118000000_create_plan_schedules.sql).
+// Messages raised by save_plan_schedule() (database/migrations/sql/20261118000000_create_plan_schedules.sql).
 export const PLAN_SCHEDULE_ERROR_KEY_BY_MESSAGE: Readonly<Record<string, string>> = {
   not_in_household: "plan.schedule.errors.notInHousehold",
   not_owner: "plan.schedule.errors.notOwner",

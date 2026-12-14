@@ -3,7 +3,7 @@
  * batch recipe can fill, and who hates a recipe. Pure, so the picker and its tests share them.
  *
  * The database checks the same meal type and batch rules in set_meal_plan_slot()
- * (supabase/migrations/20261108000000_add_meal_plan_slot_editing.sql).
+ * (database/migrations/sql/20261108000000_add_meal_plan_slot_editing.sql).
  */
 
 import { isRecipeCompatible } from "./diet";

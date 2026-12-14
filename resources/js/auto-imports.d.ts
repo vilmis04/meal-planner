@@ -479,7 +479,7 @@ declare global {
   export type { PlanScheduleSettings, ScheduleRun } from '../../shared/utils/planSchedule.types'
   import('../../shared/utils/planSchedule.types')
   // @ts-ignore
-  export type { SwapLocale, SwapIngredient, SwapNutrition, SwapRecipe, ValidatedSwapItem, ValidatedSwap, SwapValidation, SwapResponse, SwapStatus, StoredSwapState, SwapCacheDecision, SwapNoteText, SwapItemText, ProteinSwapView, SwapTranslationSource, SwapTranslation, SwapTranslationValidation } from '../../shared/utils/proteinSwap.types'
+  export type { SwapLocale, SwapNutrition, SwapNoteText, SwapItemText, ProteinSwapView } from '../../shared/utils/proteinSwap.types'
   import('../../shared/utils/proteinSwap.types')
   // @ts-ignore
   export type { RecipeRating } from '../../shared/utils/recipeRating'
@@ -517,7 +517,6 @@ declare module 'vue' {
     readonly ALREADY_IN_HOUSEHOLD_ERROR: UnwrapRef<typeof import('./utils/household')['ALREADY_IN_HOUSEHOLD_ERROR']>
     readonly BATCH_MEAL_TYPES: UnwrapRef<typeof import('../../shared/utils/planGenerator')['BATCH_MEAL_TYPES']>
     readonly BREAKPOINTS: UnwrapRef<typeof import('../../shared/utils/layoutBreakpoints')['BREAKPOINTS']>
-    readonly CLAIM_TTL_MS: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['CLAIM_TTL_MS']>
     readonly CONTENT_SOURCE_LOCALE: UnwrapRef<typeof import('../../shared/utils/contentTranslation')['CONTENT_SOURCE_LOCALE']>
     readonly COOLDOWN_DAYS_DEFAULT: UnwrapRef<typeof import('../../shared/utils/mealPlan')['COOLDOWN_DAYS_DEFAULT']>
     readonly COOLDOWN_DAYS_MAX: UnwrapRef<typeof import('../../shared/utils/mealPlan')['COOLDOWN_DAYS_MAX']>
@@ -560,9 +559,7 @@ declare module 'vue' {
     readonly LOCK_ERROR_KEY_BY_MESSAGE: UnwrapRef<typeof import('./utils/getMealPlanErrorKey')['LOCK_ERROR_KEY_BY_MESSAGE']>
     readonly LOCK_SAVE_FAILED_KEY: UnwrapRef<typeof import('./utils/getMealPlanErrorKey')['LOCK_SAVE_FAILED_KEY']>
     readonly MANUAL_ITEM_UNITS: UnwrapRef<typeof import('../../shared/utils/shoppingItemEdit')['MANUAL_ITEM_UNITS']>
-    readonly MAX_ITEM_LENGTH: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['MAX_ITEM_LENGTH']>
     readonly MAX_ITEM_NAME_LENGTH: UnwrapRef<typeof import('../../shared/utils/shoppingItemEdit')['MAX_ITEM_NAME_LENGTH']>
-    readonly MAX_NOTE_LENGTH: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['MAX_NOTE_LENGTH']>
     readonly MEAL_FILTERS: UnwrapRef<typeof import('../../shared/utils/mealFilter')['MEAL_FILTERS']>
     readonly MEAL_PLAN_COLUMNS: UnwrapRef<typeof import('./utils/mealPlan')['MEAL_PLAN_COLUMNS']>
     readonly MEAL_PLAN_DETAIL_COLUMNS: UnwrapRef<typeof import('./utils/mealPlan')['MEAL_PLAN_DETAIL_COLUMNS']>
@@ -593,7 +590,6 @@ declare module 'vue' {
     readonly PLAN_SCHEDULE_SAVE_FAILED_KEY: UnwrapRef<typeof import('./utils/getPlanScheduleErrorKey')['PLAN_SCHEDULE_SAVE_FAILED_KEY']>
     readonly PLAN_TIP_TAG: UnwrapRef<typeof import('../../shared/utils/tips')['PLAN_TIP_TAG']>
     readonly PROFILE_COLUMNS: UnwrapRef<typeof import('./utils/profile')['PROFILE_COLUMNS']>
-    readonly PROMPT_VERSION: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['PROMPT_VERSION']>
     readonly PROTEINS: UnwrapRef<typeof import('../../shared/utils/diet')['PROTEINS']>
     readonly RECIPE_DETAIL_COLUMNS: UnwrapRef<typeof import('./utils/recipe')['RECIPE_DETAIL_COLUMNS']>
     readonly RECIPE_FILTERS: UnwrapRef<typeof import('../../shared/utils/slotPicker')['RECIPE_FILTERS']>
@@ -621,9 +617,6 @@ declare module 'vue' {
     readonly SWAP_ITEM_NAME_COLUMNS: UnwrapRef<typeof import('./utils/swapItemName')['SWAP_ITEM_NAME_COLUMNS']>
     readonly SWAP_LOCALES: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['SWAP_LOCALES']>
     readonly SWAP_NUTRITION_COLUMNS: UnwrapRef<typeof import('./utils/nutrition')['SWAP_NUTRITION_COLUMNS']>
-    readonly SWAP_RESPONSE_JSON_SCHEMA: UnwrapRef<typeof import('../../shared/utils/proteinSwap.schema')['SWAP_RESPONSE_JSON_SCHEMA']>
-    readonly SWAP_TRANSLATION_LOCALES: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['SWAP_TRANSLATION_LOCALES']>
-    readonly SWAP_TRANSLATION_RESPONSE_JSON_SCHEMA: UnwrapRef<typeof import('../../shared/utils/proteinSwap.schema')['SWAP_TRANSLATION_RESPONSE_JSON_SCHEMA']>
     readonly THEME_PREFERENCES: UnwrapRef<typeof import('./utils/profile')['THEME_PREFERENCES']>
     readonly TIP_COLUMNS: UnwrapRef<typeof import('./utils/tip')['TIP_COLUMNS']>
     readonly TIP_INGREDIENT_COLUMNS: UnwrapRef<typeof import('./utils/tip')['TIP_INGREDIENT_COLUMNS']>
@@ -636,12 +629,9 @@ declare module 'vue' {
     readonly applySwap: UnwrapRef<typeof import('../../shared/utils/recipeSwap')['applySwap']>
     readonly buildPlanAdjustmentPrompt: UnwrapRef<typeof import('../../shared/utils/planAdjustment')['buildPlanAdjustmentPrompt']>
     readonly buildShoppingList: UnwrapRef<typeof import('../../shared/utils/shoppingList')['buildShoppingList']>
-    readonly buildSwapPrompt: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['buildSwapPrompt']>
-    readonly buildSwapTranslationPrompt: UnwrapRef<typeof import('../../shared/utils/proteinSwapTranslation')['buildSwapTranslationPrompt']>
     readonly callOnce: UnwrapRef<typeof import('~/compat/state')['callOnce']>
     readonly clampDayCount: UnwrapRef<typeof import('../../shared/utils/mealPlan')['clampDayCount']>
     readonly computed: UnwrapRef<typeof import('vue')['computed']>
-    readonly conflictingDiets: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['conflictingDiets']>
     readonly countSlotRecipes: UnwrapRef<typeof import('../../shared/utils/slotPicker')['countSlotRecipes']>
     readonly createApp: UnwrapRef<typeof import('vue')['createApp']>
     readonly createCoalescedRunner: UnwrapRef<typeof import('./utils/createCoalescedRunner')['createCoalescedRunner']>
@@ -654,7 +644,6 @@ declare module 'vue' {
     readonly defineComponent: UnwrapRef<typeof import('vue')['defineComponent']>
     readonly doPlansOverlap: UnwrapRef<typeof import('../../shared/utils/planAlongside')['doPlansOverlap']>
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
-    readonly excludedProteins: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['excludedProteins']>
     readonly fetchAllPages: UnwrapRef<typeof import('../../shared/utils/fetchAllPages')['fetchAllPages']>
     readonly filterSlotRecipes: UnwrapRef<typeof import('../../shared/utils/slotPicker')['filterSlotRecipes']>
     readonly findShopByName: UnwrapRef<typeof import('../../shared/utils/shop')['findShopByName']>
@@ -771,12 +760,10 @@ declare module 'vue' {
     readonly mealPlanIdSchema: UnwrapRef<typeof import('./utils/mealPlan')['mealPlanIdSchema']>
     readonly mealPlanListRowsSchema: UnwrapRef<typeof import('./utils/mealPlan')['mealPlanListRowsSchema']>
     readonly mergeStoredShoppingItems: UnwrapRef<typeof import('./utils/shoppingListLiveMerge')['mergeStoredShoppingItems']>
-    readonly namedExcludedProtein: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['namedExcludedProtein']>
     readonly navigateTo: UnwrapRef<typeof import('~/compat/route')['navigateTo']>
     readonly newPlanQuerySchema: UnwrapRef<typeof import('../../shared/utils/planAlongside.schema')['newPlanQuerySchema']>
     readonly newShoppingItemSchema: UnwrapRef<typeof import('../../shared/utils/shoppingItemEdit.schema')['newShoppingItemSchema']>
     readonly nextRating: UnwrapRef<typeof import('../../shared/utils/recipeRating')['nextRating']>
-    readonly nextRetryAfter: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['nextRetryAfter']>
     readonly nextTick: UnwrapRef<typeof import('vue')['nextTick']>
     readonly normaliseItemName: UnwrapRef<typeof import('../../shared/utils/shoppingItemEdit')['normaliseItemName']>
     readonly normaliseUnit: UnwrapRef<typeof import('../../shared/utils/ingredientUnit')['normaliseUnit']>
@@ -849,14 +836,10 @@ declare module 'vue' {
     readonly signInWithPassword: UnwrapRef<typeof import('./utils/authRequests')['signInWithPassword']>
     readonly signOut: UnwrapRef<typeof import('./utils/authRequests')['signOut']>
     readonly signUp: UnwrapRef<typeof import('./utils/authRequests')['signUp']>
-    readonly swapCacheDecision: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['swapCacheDecision']>
     readonly swapItemNameRowsSchema: UnwrapRef<typeof import('./utils/swapItemName')['swapItemNameRowsSchema']>
     readonly swapNeeded: UnwrapRef<typeof import('../../shared/utils/recipeSwap')['swapNeeded']>
     readonly swapNutritionRowsSchema: UnwrapRef<typeof import('./utils/nutrition')['swapNutritionRowsSchema']>
-    readonly swapResponseSchema: UnwrapRef<typeof import('../../shared/utils/proteinSwap.schema')['swapResponseSchema']>
     readonly swapSlotResponseSchema: UnwrapRef<typeof import('./utils/mealPlan')['swapSlotResponseSchema']>
-    readonly swapTranslationResponseSchema: UnwrapRef<typeof import('../../shared/utils/proteinSwap.schema')['swapTranslationResponseSchema']>
-    readonly swappedProteins: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['swappedProteins']>
     readonly syncRootColorScheme: UnwrapRef<typeof import('./composables/useAppTheme')['syncRootColorScheme']>
     readonly tipIngredientRowsSchema: UnwrapRef<typeof import('./utils/tip')['tipIngredientRowsSchema']>
     readonly tipRowsSchema: UnwrapRef<typeof import('./utils/tip')['tipRowsSchema']>
@@ -929,8 +912,6 @@ declare module 'vue' {
     readonly useToday: UnwrapRef<typeof import('./composables/useToday')['useToday']>
     readonly useUnsavedProfileChoice: UnwrapRef<typeof import('./composables/useUnsavedProfileChoice')['useUnsavedProfileChoice']>
     readonly validatePlanAdjustment: UnwrapRef<typeof import('../../shared/utils/planAdjustment')['validatePlanAdjustment']>
-    readonly validateSwap: UnwrapRef<typeof import('../../shared/utils/proteinSwap')['validateSwap']>
-    readonly validateSwapTranslation: UnwrapRef<typeof import('../../shared/utils/proteinSwapTranslation')['validateSwapTranslation']>
     readonly watch: UnwrapRef<typeof import('vue')['watch']>
     readonly watchEffect: UnwrapRef<typeof import('vue')['watchEffect']>
     readonly watchPostEffect: UnwrapRef<typeof import('vue')['watchPostEffect']>

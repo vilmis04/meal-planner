@@ -1,7 +1,7 @@
 /*
  * The meal types recipes come in, and the filter the recipe list offers on top of them.
  *
- * MEAL_TYPES must match the public.meal_type enum (supabase/migrations/20261012000000_create_recipes_and_tips.sql).
+ * MEAL_TYPES must match the public.meal_type enum (database/migrations/sql/20261012000000_create_recipes_and_tips.sql).
  * The list filter lives in the URL as ?meal=<type>; anything that is not one of the four meal types means "all".
  */
 

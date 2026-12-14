@@ -4,7 +4,7 @@ import type { RecipeRating } from "#shared/utils/recipeRating";
 import type { LikedMeal, PreferenceInsights } from "~/types/preferenceInsights.types";
 
 // The recipes get_preference_insights() returns in each list (top_count in
-// supabase/migrations/20261123000000_add_preference_insights.sql).
+// database/migrations/sql/20261123000000_add_preference_insights.sql).
 const PREFERENCE_INSIGHT_TOP_COUNT = 5;
 
 const countSchema = z.number().int().min(0);

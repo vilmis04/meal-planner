@@ -2,7 +2,7 @@
  * Automatic plan creation (H1): the schedule's defaults and when it runs. The settings screen previews the next run
  * with getScheduleRun(); the scheduled job (H2) calls it with the date on the schedule's own time zone
  * (getDateInTimeZone()) and makes the plan when the run date is that day. The rules are written out in
- * supabase/migrations/20261118000000_create_plan_schedules.sql, whose defaults these match.
+ * database/migrations/sql/20261118000000_create_plan_schedules.sql, whose defaults these match.
  */
 
 import { PLAN_DAY_COUNT_DEFAULT, addDays, getIsoWeekday, getPlanEndDate } from "./mealPlan";

@@ -5,7 +5,7 @@
  * UTC on those strings, so a plan never shifts by a day across time zones or daylight saving changes.
  *
  * PLAN_KINDS and the day count limits must match the checks in
- * supabase/migrations/20261106000000_create_meal_plans.sql.
+ * database/migrations/sql/20261106000000_create_meal_plans.sql.
  */
 
 import { MEAL_TYPES } from "./mealFilter";
@@ -19,7 +19,7 @@ export const PLAN_DAY_COUNT_MAX = 14;
 export const PLAN_DAY_COUNT_DEFAULT = 7;
 
 // ISO weekdays, Monday = 1 to Sunday = 7, the numbers meal_plans.workdays stores (E4). The meal_plans_workdays_supported
-// check (supabase/migrations/20261109000000_add_meal_plan_generation.sql) allows these only.
+// check (database/migrations/sql/20261109000000_add_meal_plan_generation.sql) allows these only.
 export const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 export const DEFAULT_WORKDAYS: readonly number[] = [1, 2, 3, 4, 5];
 

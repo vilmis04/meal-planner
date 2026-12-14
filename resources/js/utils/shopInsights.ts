@@ -1,12 +1,12 @@
 import { z } from "zod";
 import type { ShopInsights, ShopInsightsView } from "~/types/shopInsights.types";
 
-// The items get_shop_insights() returns for each shop (top_item_count in supabase/migrations/20261121000000_add_shop_insights.sql).
+// The items get_shop_insights() returns for each shop (top_item_count in database/migrations/sql/20261121000000_add_shop_insights.sql).
 const SHOP_INSIGHT_TOP_ITEM_COUNT = 5;
 
 const countSchema = z.number().int().min(0);
 
-// What get_shop_insights() returns (supabase/migrations/20261121000000_add_shop_insights.sql): the shops, most used
+// What get_shop_insights() returns (database/migrations/sql/20261121000000_add_shop_insights.sql): the shops, most used
 // first, each with its most common items, and how many purchases had no shop the viewer can see.
 export const shopInsightsSchema = z
   .object({

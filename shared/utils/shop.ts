@@ -1,6 +1,6 @@
 /*
  * Shops (G7): where a bought line was bought. A shop is found by its name whatever the case and spacing, as
- * find_or_add_shop() (supabase/migrations/20261117000000_create_shops_and_purchases.sql) finds it: the name is tidied
+ * find_or_add_shop() (database/migrations/sql/20261117000000_create_shops_and_purchases.sql) finds it: the name is tidied
  * like a line's name and compared in lower case ("  LIDL " finds "Lidl").
  */
 import { normaliseItemName } from "./shoppingItemEdit";

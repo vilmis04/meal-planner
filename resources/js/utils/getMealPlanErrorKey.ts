@@ -1,8 +1,8 @@
 export const GENERIC_MEAL_PLAN_ERROR_KEY = "plan.errors.createFailed";
 export const PARTICIPANTS_SAVE_FAILED_KEY = "plan.participants.saveFailed";
 
-// Messages raised by create_meal_plan() (supabase/migrations/20261106000000_create_meal_plans.sql) and by the
-// participant rules (supabase/migrations/20261107000000_add_meal_plan_participants.sql).
+// Messages raised by create_meal_plan() (database/migrations/sql/20261106000000_create_meal_plans.sql) and by the
+// participant rules (database/migrations/sql/20261107000000_add_meal_plan_participants.sql).
 export const MEAL_PLAN_ERROR_KEY_BY_MESSAGE: Readonly<Record<string, string>> = {
   not_in_household: "plan.errors.notInHousehold",
   invalid_day_count: "plan.errors.invalidDayCount",
@@ -16,7 +16,7 @@ export const MEAL_PLAN_ERROR_KEY_BY_MESSAGE: Readonly<Record<string, string>> = 
 
 export const SLOT_SAVE_FAILED_KEY = "plan.slot.saveFailed";
 
-// Messages raised by set_meal_plan_slot() (supabase/migrations/20261108000000_add_meal_plan_slot_editing.sql).
+// Messages raised by set_meal_plan_slot() (database/migrations/sql/20261108000000_add_meal_plan_slot_editing.sql).
 export const SLOT_ERROR_KEY_BY_MESSAGE: Readonly<Record<string, string>> = {
   plan_not_found: "plan.errors.notFound",
   recipe_not_found: "plan.slot.errors.recipeNotFound",
@@ -77,7 +77,7 @@ export function getSwapErrorKey(httpStatus: number | null, status: string | null
 
 export const LOCK_SAVE_FAILED_KEY = "plan.lock.saveFailed";
 
-// Messages raised by set_meal_plan_slots_locked() (supabase/migrations/20261110000000_add_meal_plan_slot_locks.sql).
+// Messages raised by set_meal_plan_slots_locked() (database/migrations/sql/20261110000000_add_meal_plan_slot_locks.sql).
 export const LOCK_ERROR_KEY_BY_MESSAGE: Readonly<Record<string, string>> = {
   plan_not_found: "plan.errors.notFound",
   slot_empty: "plan.lock.errors.slotEmpty",

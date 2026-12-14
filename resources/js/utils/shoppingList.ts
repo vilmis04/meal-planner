@@ -89,7 +89,7 @@ export const shoppingListRowSchema = z
     items: row.shopping_items,
   }));
 
-// POST /api/plans/:id/shopping-list (server/api/plans/[id]/shopping-list.post.ts) when it succeeded; "list-changed" comes
+// POST /api/plans/:id/shopping-list (handlers/planapi) when it succeeded; "list-changed" comes
 // with a 409, which fetch treats as a failure.
 export const shoppingListRefreshResponseSchema = z.object({
   status: z.enum(["up-to-date", "refreshed"]),

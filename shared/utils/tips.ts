@@ -3,7 +3,7 @@ import type { RecipeTipMatch, TaggedTip, TipIngredient } from "./tips.types";
 /*
  * Tips in context (X3): which of the tips (public.tips, translated in tip_translations) a screen shows. A tip has
  * free-form tags; what they are matched against was added by
- * supabase/migrations/20261127000000_add_tip_matching.sql:
+ * database/migrations/sql/20261127000000_add_tip_matching.sql:
  *
  *   * Ingredient tips: a canonical ingredient has tip tags (ingredients.tip_tags). A tip matches an ingredient when
  *     they share a tag. A shopping list line shows its ingredient's tips; a recipe shows the tips of the ingredients

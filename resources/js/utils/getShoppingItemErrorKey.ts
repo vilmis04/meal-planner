@@ -1,6 +1,6 @@
 export const SHOPPING_ITEM_SAVE_FAILED_KEY = "shoppingList.errors.saveFailed";
 
-// Messages raised by the list functions (supabase/migrations/20261115000000_add_shopping_item_edits.sql) and the shop
+// Messages raised by the list functions (database/migrations/sql/20261115000000_add_shopping_item_edits.sql) and the shop
 // functions (20261117000000_create_shops_and_purchases.sql).
 export const SHOPPING_ITEM_ERROR_KEY_BY_MESSAGE: Readonly<Record<string, string>> = {
   item_not_found: "shoppingList.errors.itemNotFound",

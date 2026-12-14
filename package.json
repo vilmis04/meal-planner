@@ -17,8 +17,6 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:db": "bash scripts/test-db.sh",
-    "e2e": "tsx e2e/run.ts",
-    "swaps:generate": "tsx scripts/generate-protein-swaps.ts",
     "ingredients:report": "psql \"${DATABASE_URL:?Set DATABASE_URL to the database connection string}\" -X -q -v ON_ERROR_STOP=1 -f database/reports/ingredient-mapping-report.sql -o docs/ingredient-mapping-report.md",
     "translations:report": "psql \"${DATABASE_URL:?Set DATABASE_URL to the database connection string}\" -X -q -v ON_ERROR_STOP=1 -f database/reports/missing-translations-report.sql -o docs/missing-translations-report.md"
   },
@@ -42,7 +40,6 @@
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
     "laravel-vite-plugin": "^3.2.1",
-    "pg": "^8.16.3",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.75.0",

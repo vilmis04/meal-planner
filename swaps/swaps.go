@@ -1,5 +1,6 @@
-// Package swaps reads the stored protein swap that makes a recipe fit a diet. Viewing never calls the AI: a swap is
-// ready, made from the recipe's current ingredients, or it is missing until the swaps:generate script makes it.
+// Package swaps reads the stored protein swap that makes a recipe fit a diet, and makes it. Viewing never calls the AI:
+// a swap is ready, made from the recipe's current ingredients, or it is missing until `./app swaps:generate` makes it
+// (Service, commands/generate_swaps.go).
 package swaps
 
 import (
@@ -101,24 +102,26 @@ type View struct {
 }
 
 type storedSwap struct {
-	Status        string     `json:"status"`
-	SourceHash    *string    `json:"source_hash"`
-	PromptVersion *int       `json:"prompt_version"`
-	Note          *string    `json:"note"`
-	CaloriesKcal  *float64   `json:"calories_kcal"`
-	Carbohydrates *float64   `json:"carbohydrates"`
-	Protein       *float64   `json:"protein"`
-	Fat           *float64   `json:"fat"`
-	GeneratedAt   *string    `json:"generated_at"`
-	Translations  []NoteText `json:"recipe_protein_swap_translations"`
-	Items         []struct {
-		RecipeIngredientID string           `json:"recipe_ingredient_id"`
-		Item               string           `json:"item"`
-		Amount             *float64         `json:"amount"`
-		Unit               *string          `json:"unit"`
-		ReplacementProtein planning.Protein `json:"replacement_protein"`
-		Texts              []ItemText       `json:"recipe_protein_swap_item_translations"`
-	} `json:"recipe_protein_swap_items"`
+	Status        string       `json:"status"`
+	SourceHash    *string      `json:"source_hash"`
+	PromptVersion *int         `json:"prompt_version"`
+	Note          *string      `json:"note"`
+	CaloriesKcal  *float64     `json:"calories_kcal"`
+	Carbohydrates *float64     `json:"carbohydrates"`
+	Protein       *float64     `json:"protein"`
+	Fat           *float64     `json:"fat"`
+	GeneratedAt   *string      `json:"generated_at"`
+	Translations  []NoteText   `json:"recipe_protein_swap_translations"`
+	Items         []storedItem `json:"recipe_protein_swap_items"`
+}
+
+type storedItem struct {
+	RecipeIngredientID string           `json:"recipe_ingredient_id"`
+	Item               string           `json:"item"`
+	Amount             *float64         `json:"amount"`
+	Unit               *string          `json:"unit"`
+	ReplacementProtein planning.Protein `json:"replacement_protein"`
+	Texts              []ItemText       `json:"recipe_protein_swap_item_translations"`
 }
 
 // Read answers the stored swap of a recipe for a diet. Swaps are read as the service role, as the Nuxt server did.

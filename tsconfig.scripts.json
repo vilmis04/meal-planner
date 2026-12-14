@@ -1,9 +1,9 @@
 {
-  // The Node scripts (scripts/, e2e/) and the Vite and Vitest configs (X2), with the shared code they import.
+  // The Node scripts (scripts/) and the Vite and Vitest configs (X2), with the shared code they import.
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "lib": ["ES2023"],
     "types": ["node"]
   },
-  "include": ["scripts/**/*.ts", "e2e/**/*.ts", "shared/**/*.ts", "i18n/**/*.ts", "i18n/**/*.json", "vite.config.ts", "vitest.config.ts"]
+  "include": ["scripts/**/*.ts","shared/**/*.ts", "i18n/**/*.ts", "i18n/**/*.json", "vite.config.ts", "vitest.config.ts"]
 }

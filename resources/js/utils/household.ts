@@ -5,7 +5,7 @@ export const HOUSEHOLD_NAME_MAX_LENGTH = 50;
 // Error message raised by create_household() when the user already has a household.
 export const ALREADY_IN_HOUSEHOLD_ERROR = "already_in_household";
 
-// Messages raised by the member management functions (supabase/migrations/20261026000000_add_household_member_management.sql).
+// Messages raised by the member management functions (database/migrations/sql/20261026000000_add_household_member_management.sql).
 export const OWNER_MUST_TRANSFER_ERROR = "owner_must_transfer";
 export const NOT_OWNER_ERROR = "not_owner";
 export const MEMBER_NOT_FOUND_ERROR = "member_not_found";
