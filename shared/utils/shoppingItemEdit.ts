@@ -1,6 +1,6 @@
 /*
  * Changing a shopping list by hand (G4). What add_shopping_item() and set_shopping_item_amount()
- * (supabase/migrations/20261115000000_add_shopping_item_edits.sql) accept is checked here first, so the form can say
+ * (database/migrations/sql/20261115000000_add_shopping_item_edits.sql) accept is checked here first, so the form can say
  * what is wrong before anything is sent; the database checks the same again.
  *
  * Amounts are stored in their base unit (g, ml, or a unit counted on its own), as generated lines are, so 2 kg typed

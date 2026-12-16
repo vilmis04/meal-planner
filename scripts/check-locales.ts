@@ -11,8 +11,8 @@ import { checkLocales } from "./localeCheck";
 import type { SourceFile } from "./localeCheck.types";
 
 const LOCALES_DIR = "i18n/locales";
-const SOURCE_DIRS = ["app", "server", "shared"];
-// Matches "app/pages/login.vue" and "shared/utils/diet.ts"; not "diet.test.ts" or "env.d.ts".
+const SOURCE_DIRS = ["resources/js", "shared"];
+// Matches "resources/js/pages/login.vue" and "shared/utils/diet.ts"; not "diet.test.ts" or "env.d.ts".
 const SOURCE_FILE_REGEX = /(?<!\.test|\.d)\.(?:vue|ts)$/;
 // Matches "en.json" and "lt.json".
 const LOCALE_FILE_REGEX = /\.json$/;

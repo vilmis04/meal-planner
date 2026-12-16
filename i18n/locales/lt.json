@@ -55,7 +55,7 @@
       "hint": "Įveskite el. paštą, kuriuo prisijungiate. Atsiųsime nuorodą naujam slaptažodžiui nustatyti.",
       "submit": "Siųsti nuorodą",
       "resend": "Siųsti dar kartą",
-      "sent": "Jei paskyra su {email} yra, nuoroda jau siunčiama. Atidarykite ją šioje naršyklėje.",
+      "sent": "Jei paskyra su {email} yra, nuoroda jau siunčiama. Ji veikia vieną kartą, 60 minučių.",
       "backToSignIn": "Grįžti į prisijungimą"
     },
     "resetPassword": {
@@ -87,7 +87,7 @@
       "rateLimited": "Per daug bandymų. Palaukite kelias minutes ir bandykite dar kartą.",
       "signUpDisabled": "Naujų paskyrų kūrimas šiuo metu išjungtas.",
       "oauth": "Nepavyko prisijungti per Google. Bandykite dar kartą.",
-      "resetLinkInvalid": "Ši nuoroda nebegalioja, jau buvo panaudota arba atidaryta kitoje naršyklėje. Paprašykite naujos nuorodos ir atidarykite ją šioje naršyklėje.",
+      "resetLinkInvalid": "Ši nuoroda nebegalioja arba jau buvo panaudota. Paprašykite naujos nuorodos.",
       "samePassword": "Pasirinkite slaptažodį, kuris skiriasi nuo dabartinio.",
       "resetSessionExpired": "Atkūrimo nuoroda nebegalioja. Paprašykite naujos."
     },

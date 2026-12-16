@@ -1,21 +1,17 @@
 {
-  // https://nuxt.com/docs/guide/concepts/typescript
-  "files": [],
-  "references": [
-    {
-      "path": "./.nuxt/tsconfig.app.json"
-    },
-    {
-      "path": "./.nuxt/tsconfig.server.json"
-    },
-    {
-      "path": "./.nuxt/tsconfig.shared.json"
-    },
-    {
-      "path": "./.nuxt/tsconfig.node.json"
-    },
-    {
-      "path": "./tsconfig.scripts.json"
-    }
+  // The browser app and its unit tests (which run in Node, so Node's types are there too). The scripts and configs
+  // have their own: tsconfig.scripts.json.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    "resources/theme.ts",
+    "resources/js/**/*.ts",
+    "resources/js/**/*.vue",
+    "shared/**/*.ts",
+    "i18n/**/*.ts",
+    "i18n/**/*.json"
   ]
 }

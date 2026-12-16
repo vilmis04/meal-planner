@@ -17,7 +17,7 @@ import {
 import { newShoppingItemSchema, shoppingItemNameSchema } from "./shoppingItemEdit.schema";
 import type { ShoppingItem } from "./shoppingList.types";
 
-const MIGRATION_PATH = "supabase/migrations/20261115000000_add_shopping_item_edits.sql";
+const MIGRATION_PATH = "database/migrations/sql/20261115000000_add_shopping_item_edits.sql";
 // The quoted units of the manual unit check, e.g. "unit in ('g', 'ml', 'vnt.', 'pakuotė')".
 const MANUAL_UNIT_CHECK_REGEX = /unit is null or unit in \(([^)]*)\)/;
 // A quoted SQL string, e.g. "'vnt.'".

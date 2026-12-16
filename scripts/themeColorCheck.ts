@@ -1,6 +1,6 @@
 import type { SourceFile } from "./localeCheck.types";
 
-// Colors come from the Vuetify themes in nuxt.config.ts only (X1d), so both themes always apply: CSS reads them as
+// Colors come from the Vuetify themes in resources/theme.ts only (X1d), so both themes always apply: CSS reads them as
 // var(--color-*) or rgb(var(--v-theme-*)), Vuetify props by their theme names ("primary", "muted").
 export function checkThemeColors(sourceFiles: readonly SourceFile[]): string[] {
   return sourceFiles.flatMap(({ path, text }) => {

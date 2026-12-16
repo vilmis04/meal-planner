@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { SHOP_NAME_MAX_LENGTH, findShopByName, getShopChoices, getShopNameKey } from "./shop";
 import { shopNameSchema } from "./shop.schema";
 
-const MIGRATION_PATH = "supabase/migrations/20261117000000_create_shops_and_purchases.sql";
+const MIGRATION_PATH = "database/migrations/sql/20261117000000_create_shops_and_purchases.sql";
 // The shop name length check, e.g. "check (char_length(name) between 1 and 60)".
 const SHOP_NAME_LENGTH_CHECK_REGEX = /shops_name_length check \(char_length\(name\) between 1 and (\d+)\)/;
 

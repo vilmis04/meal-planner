@@ -37,7 +37,7 @@ import type {
 } from "./planGenerator.types";
 import { createSeededRandom, pickWeighted } from "./seededRandom";
 
-// Must match the meal_plan_slots_fill_note_supported check (supabase/migrations/20261109000000_add_meal_plan_generation.sql).
+// Must match the meal_plan_slots_fill_note_supported check (database/migrations/sql/20261109000000_add_meal_plan_generation.sql).
 export const SLOT_FILL_NOTES = [
   // Empty: no recipe of this meal type fits every participant's diet.
   "no_recipe_fits_diets",

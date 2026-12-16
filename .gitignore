@@ -1,10 +1,19 @@
-# Nuxt dev/build outputs
-.output
-.data
-.nuxt
-.nitro
-.cache
-dist
+# Go binary (go build -o app .)
+/app
+/app.exe
+
+# Vite build output and dev server marker
+/public/build
+/public/hot
+/.vite
+
+# Laravel Go runtime files
+/storage/framework/*
+!/storage/framework/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/app/*
+!/storage/app/.gitkeep
 
 # Node dependencies
 node_modules
@@ -26,8 +35,5 @@ logs
 .env.*
 !.env.example
 
-# Protein swap backfill report (npm run swaps:generate)
+# Protein swap review report (./app swaps:generate --report swap-review.md; by default it goes to storage/app/)
 swap-review.md
-
-# Supabase CLI local state
-supabase/.temp

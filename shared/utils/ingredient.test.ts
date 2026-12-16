@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { INGREDIENT_CATEGORIES } from "./ingredient";
 
-const MIGRATION_PATH = "supabase/migrations/20261113000000_create_ingredients.sql";
-const REPORT_PATH = "supabase/reports/ingredient-mapping-report.sql";
+const MIGRATION_PATH = "database/migrations/sql/20261113000000_create_ingredients.sql";
+const REPORT_PATH = "database/reports/ingredient-mapping-report.sql";
 
 // The quoted values of the category check, e.g. "category in (\n 'fruit_and_vegetables', 'meat_and_fish', ...\n )".
 const CATEGORY_CHECK_REGEX = /category in \(([^)]*)\)/;

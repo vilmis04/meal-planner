@@ -2,7 +2,7 @@
  * The ratings a user can give a recipe (C3), and what a tap on a rating does.
  *
  * RECIPE_RATINGS must match the user_recipe_preferences_rating_supported constraint
- * (supabase/migrations/20261030000000_create_user_recipe_preferences.sql). A recipe with no rating has no row,
+ * (database/migrations/sql/20261030000000_create_user_recipe_preferences.sql). A recipe with no rating has no row,
  * so "unrated" is null here and not a fourth value.
  */
 

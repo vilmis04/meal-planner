@@ -1,4 +1,5 @@
-# Lint, type check, unit tests, build and the database tests (X2). See README, "Testing and CI".
+# Lint, type check, unit tests and build of the pages; vet and tests of the Go app; the database tests (X2); and the
+# Docker image. See README, "Testing and CI".
 name: CI
 
 on:
@@ -16,8 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  app:
-    name: Lint, type check, unit tests and build
+  pages:
+    name: Pages - lint, type check, unit tests and build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -28,11 +29,10 @@ jobs:
           node-version-file: .node-version
           cache: npm
 
-      # Also runs `nuxt prepare` (postinstall), which ESLint's config and the type check read from .nuxt.
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint (ESLint, translation check, theme color check)
+      - name: Lint (ESLint, translation, theme color and layout checks)
         run: npm run lint
 
       - name: Type check
@@ -53,10 +53,10 @@ jobs:
       - name: Build
         run: npm run build
 
-  database:
-    name: Database tests (pgTAP)
+  server:
+    name: Server - vet, Go tests and pgTAP
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       PGHOST: localhost
       PGUSER: postgres
@@ -64,8 +64,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # PostgreSQL 16 with pgTAP and pg_prove from Ubuntu's packages, the version Supabase runs. The Supabase parts the
-      # migrations need come from supabase/ci/supabase-stub.sql.
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+
+      # PostgreSQL 16 with pgTAP and pg_prove from Ubuntu's packages, the version production runs.
       - name: Start PostgreSQL 16 with pgTAP
         run: |
           sudo apt-get update
@@ -74,5 +77,30 @@ jobs:
           echo "PGPORT=$(pg_lsclusters --no-header | awk '$1 == "16" && $2 == "main" { print $3 }')" >> "$GITHUB_ENV"
           sudo -u postgres psql -X -q -c "alter user postgres password 'postgres'"
 
+      - name: Check formatting
+        run: test -z "$(gofmt -l $(git ls-files '*.go'))" || { gofmt -l $(git ls-files '*.go'); exit 1; }
+
+      - name: Vet
+        run: go vet ./...
+
+      # The feature tests migrate a database of their own (RefreshDatabase) and roll each test back.
+      - name: Go tests
+        run: |
+          createdb meal_planner
+          go test ./...
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:${{ env.PGPORT }}/meal_planner
+          APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+
       - name: Apply the migrations and run the pgTAP tests
         run: bash scripts/test-db.sh
+
+  image:
+    name: Docker image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the image
+        run: docker build -t meal-planner .
