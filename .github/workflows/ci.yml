@@ -79,8 +79,10 @@ jobs:
           # The runner image turns off creating a cluster on install, so make one when it is missing.
           pg_lsclusters --no-header | awk '$1 == "18" && $2 == "main" { found = 1 } END { exit !found }' || sudo pg_createcluster 18 main
           sudo pg_ctlcluster 18 main start
-          echo "PGPORT=$(pg_lsclusters --no-header | awk '$1 == "18" && $2 == "main" { print $3 }')" >> "$GITHUB_ENV"
-          sudo -u postgres psql -X -q -c "alter user postgres password 'postgres'"
+          # The cluster may not get 5432 (another version's settings can hold it), so every step uses its own port.
+          port="$(pg_lsclusters --no-header | awk '$1 == "18" && $2 == "main" { print $3 }')"
+          echo "PGPORT=$port" >> "$GITHUB_ENV"
+          sudo -u postgres psql -X -q -p "$port" -c "alter user postgres password 'postgres'"
 
       - name: Check formatting
         run: test -z "$(gofmt -l $(git ls-files '*.go'))" || { gofmt -l $(git ls-files '*.go'); exit 1; }
