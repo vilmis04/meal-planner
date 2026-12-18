@@ -25,7 +25,7 @@ How the Meal Planner is built and run. Product scope is in [product-description.
     |-- scheduler: scheduled plan creation (H2)
     |            |                         \
     |            v                          v
-    |     PostgreSQL 16 (RLS, functions,    Gemini API
+    |     PostgreSQL 18 (RLS, functions,    Gemini API
     |     triggers; a Coolify database)     (server-side only)
     v
  Browser <-- Reverb (private channel per shopping list)
@@ -37,7 +37,7 @@ Components:
 |---|---|---|
 | Laravel Go app | Pages (Inertia), sign-in and sessions, the data gateway, plan endpoints, console commands | One Go binary built by the repo `Dockerfile` (Node stage for the pages, Go stage, Alpine runtime, non-root). |
 | Vue + Vuetify + CSS Modules | UI components and layout | Mobile-first breakpoints (Vuetify's display thresholds, `shared/utils/layoutBreakpoints.ts`) and shared layout components (X4); themes light/dark via tokens. |
-| PostgreSQL 16 | All data, RLS, functions, migrations | A Coolify database resource. The first migration adds the Supabase roles and `auth` schema the policies were written for. |
+| PostgreSQL 18 | All data, RLS, functions, migrations | A Coolify database resource. The first migration adds the Supabase roles and `auth` schema the policies were written for. |
 | Reverb | Live updates of shared shopping lists | `./app reverb:start`, its own service and domain (G6). |
 | Coolify | Build, deploy, TLS, env vars, database backups, logs | Self-hosted. Docker Compose build pack (`docker-compose.yml`). |
 | Gemini API (Google) | Protein swaps, plan polish | Server-side only. |
@@ -45,7 +45,7 @@ Components:
 ## 3. Hosting on self-hosted Coolify
 
 - **Application:** one Coolify Docker Compose application from the Git repo with three services from one image: `app` (port 8000, the app's domain), `reverb` (port 8080, its own domain for websockets) and `scheduler`. Git webhook for deploy on push to `main`. Steps in the README, "Deploying on an empty Coolify".
-- **Database:** a Coolify PostgreSQL 16 resource, internal only, reached through `DATABASE_URL`. The app connects as the owner and switches each request's transaction to `authenticated` (with the user's id) or `service_role`, so RLS decides access (`rls/`).
+- **Database:** a Coolify PostgreSQL 18 resource, internal only, reached through `DATABASE_URL`. The app connects as the owner and switches each request's transaction to `authenticated` (with the user's id) or `service_role`, so RLS decides access (`rls/`).
 - **Configuration:** runtime env vars only (never baked into the image): `APP_KEY`, `APP_URL`, `DATABASE_URL`, the Reverb key, secret and public host, and optionally Google, mail (Resend) and `GEMINI_API_KEY`. The browser receives only the Reverb key and host.
 - **Health:** `/up`, the image's health check; Coolify does not switch in a container that fails it.
 - **Scaling:** one `app` container is enough for the expected load (households, not the public internet). Sessions and the cache are in the database, so more replicas would work; the AI rate limiter is per process.
@@ -160,14 +160,14 @@ Rules:
 - **Feature tests (Go)** through HTTP and the console on a real database: sign-in, the data gateway, plan endpoints, scheduled plans, live list broadcasts.
 - **Database tests** for RLS (pgTAP, `database/tests`): a member sees household data, an outsider does not, individual plans stay private.
 - **Component/e2e tests (Playwright)** for the main journeys: login, create household, create plan, tick items on the list, at phone and desktop widths and in both themes.
-- **CI** (GitHub Actions, `.github/workflows/ci.yml`, X2): on every pull request and push to `main`: the pages (install, lint with the translation and theme checks, type check, unit tests with coverage with a floor for `shared/`, build), the server (gofmt, vet, Go tests, and the pgTAP tests on a fresh PostgreSQL 16 database with every migration applied, which is also the migration dry run) and the Docker image (README, "Testing and CI"). Playwright journeys are not in CI yet. Coolify deploys on merge to `main`; the `app` service applies migrations before it starts.
+- **CI** (GitHub Actions, `.github/workflows/ci.yml`, X2): on every pull request and push to `main`: the pages (install, lint with the translation and theme checks, type check, unit tests with coverage with a floor for `shared/`, build), the server (gofmt, vet, Go tests, and the pgTAP tests on a fresh PostgreSQL 18 database with every migration applied, which is also the migration dry run) and the Docker image (README, "Testing and CI"). Playwright journeys are not in CI yet. Coolify deploys on merge to `main`; the `app` service applies migrations before it starts.
 - **Definition of done** adds: translation keys in both languages; colors only from theme tokens (`npm run theme:check`); layout only at the defined breakpoints with the shared layout components (`npm run layout:check`, README "Responsive layout"); every new or changed screen checked in both themes, at phone and desktop widths, in both languages, and accepted only once it is: no sideways scrolling at 320 px and every control at least 44 px, at 320, 390, 768, 1024 and 1280 px (X4); RLS policy for any new table; unit tests for new pure logic, and CI green (X2).
 
 ## 9. Decisions and open questions
 
 | # | Question | Default taken |
 |---|---|---|
-| 1 | Supabase cloud or self-hosted on Coolify? | Neither: a Laravel Go app on a plain PostgreSQL 16 in Coolify. The RLS policies and functions are kept, with the Supabase roles and `auth` schema added by the first migration; accounts and data are moved once with `scripts/migrate-from-supabase.sh`. |
+| 1 | Supabase cloud or self-hosted on Coolify? | Neither: a Laravel Go app on a plain PostgreSQL 18 in Coolify. The RLS policies and functions are kept, with the Supabase roles and `auth` schema added by the first migration; accounts and data are moved once with `scripts/migrate-from-supabase.sh`. |
 | 2 | How are migrations applied on deploy? | `./app migrate --force` when the `app` service starts (the framework locks while migrating). |
 | 3 | Scheduled job runner | The `scheduler` service (`schedule:work`) running a console command hourly. |
 | 4 | i18n library | vue-i18n. |

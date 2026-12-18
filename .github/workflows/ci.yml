@@ -68,13 +68,16 @@ jobs:
         with:
           go-version-file: go.mod
 
-      # PostgreSQL 16 with pgTAP and pg_prove from Ubuntu's packages, the version production runs.
-      - name: Start PostgreSQL 16 with pgTAP
+      # PostgreSQL 18, the version production runs, with pgTAP and pg_prove. Ubuntu 24.04 ships 16 only, so 18 comes
+      # from the PostgreSQL project's own apt repository, which postgresql-common's script adds.
+      - name: Start PostgreSQL 18 with pgTAP
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends postgresql-16 postgresql-16-pgtap libtap-parser-sourcehandler-pgtap-perl
-          sudo pg_ctlcluster 16 main start
-          echo "PGPORT=$(pg_lsclusters --no-header | awk '$1 == "16" && $2 == "main" { print $3 }')" >> "$GITHUB_ENV"
+          sudo apt-get install -y --no-install-recommends postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends postgresql-18 postgresql-18-pgtap libtap-parser-sourcehandler-pgtap-perl
+          sudo pg_ctlcluster 18 main start
+          echo "PGPORT=$(pg_lsclusters --no-header | awk '$1 == "18" && $2 == "main" { print $3 }')" >> "$GITHUB_ENV"
           sudo -u postgres psql -X -q -c "alter user postgres password 'postgres'"
 
       - name: Check formatting

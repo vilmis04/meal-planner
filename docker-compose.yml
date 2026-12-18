@@ -1,4 +1,4 @@
-# The app on Coolify (Docker Compose build pack): one image, three services. PostgreSQL 16 is a separate Coolify
+# The app on Coolify (Docker Compose build pack): one image, three services. PostgreSQL 18 is a separate Coolify
 # database resource, reached through DATABASE_URL. Give `app` and `reverb` their domains in Coolify (README,
 # "Deployment"); Coolify's proxy adds HTTPS in front of both.
 #
