@@ -77,9 +77,10 @@ select throws_ok(
 select throws_ok(
   $$ insert into public.ingredient_aliases (item, ingredient_id) values ('G1 test orphan', gen_random_uuid()) $$,
   '23503', null, 'an alias must name an existing ingredient');
+-- PostgreSQL 18 reports an ON DELETE RESTRICT refusal as restrict_violation (23001), not foreign_key_violation.
 select throws_ok(
   $$ delete from public.ingredients where name = 'Druska' $$,
-  '23503', null, 'an ingredient with aliases cannot be deleted');
+  '23001', null, 'an ingredient with aliases cannot be deleted');
 
 -- The unmapped-items view (AC2: the report) picks up recipe items and ready swap items without an alias.
 insert into auth.users (id, email, raw_user_meta_data) values

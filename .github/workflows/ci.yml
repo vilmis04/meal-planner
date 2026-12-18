@@ -68,14 +68,21 @@ jobs:
         with:
           go-version-file: go.mod
 
-      # PostgreSQL 16 with pgTAP and pg_prove from Ubuntu's packages, the version production runs.
-      - name: Start PostgreSQL 16 with pgTAP
+      # PostgreSQL 18, the version production runs, with pgTAP and pg_prove. Ubuntu 24.04 ships 16 only, so 18 comes
+      # from the PostgreSQL project's own apt repository, which postgresql-common's script adds.
+      - name: Start PostgreSQL 18 with pgTAP
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends postgresql-16 postgresql-16-pgtap libtap-parser-sourcehandler-pgtap-perl
-          sudo pg_ctlcluster 16 main start
-          echo "PGPORT=$(pg_lsclusters --no-header | awk '$1 == "16" && $2 == "main" { print $3 }')" >> "$GITHUB_ENV"
-          sudo -u postgres psql -X -q -c "alter user postgres password 'postgres'"
+          sudo apt-get install -y --no-install-recommends postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends postgresql-18 postgresql-18-pgtap libtap-parser-sourcehandler-pgtap-perl
+          # The runner image turns off creating a cluster on install, so make one when it is missing.
+          pg_lsclusters --no-header | awk '$1 == "18" && $2 == "main" { found = 1 } END { exit !found }' || sudo pg_createcluster 18 main
+          sudo pg_ctlcluster 18 main start
+          # The cluster may not get 5432 (another version's settings can hold it), so every step uses its own port.
+          port="$(pg_lsclusters --no-header | awk '$1 == "18" && $2 == "main" { print $3 }')"
+          echo "PGPORT=$port" >> "$GITHUB_ENV"
+          sudo -u postgres psql -X -q -p "$port" -c "alter user postgres password 'postgres'"
 
       - name: Check formatting
         run: test -z "$(gofmt -l $(git ls-files '*.go'))" || { gofmt -l $(git ls-files '*.go'); exit 1; }

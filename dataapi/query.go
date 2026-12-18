@@ -756,7 +756,8 @@ func failure(err error) Result {
 
 	status := http.StatusBadRequest
 	switch pgError.Code {
-	case "23505", "23503":
+	// 23001: PostgreSQL 18 reports an ON DELETE RESTRICT refusal as restrict_violation, not 23503.
+	case "23505", "23503", "23001":
 		status = http.StatusConflict
 	case "42501":
 		status = http.StatusForbidden

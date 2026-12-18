@@ -1,6 +1,6 @@
 # Meal Planner
 
-A [Laravel Go](https://laravel.com/go) app on PostgreSQL 16, self-hosted on Coolify. The pages are Vue with Inertia, Vuetify as the component library and CSS Modules for page and layout structure; the live shopping list runs over Reverb (websockets).
+A [Laravel Go](https://laravel.com/go) app on PostgreSQL 18, self-hosted on Coolify. The pages are Vue with Inertia, Vuetify as the component library and CSS Modules for page and layout structure; the live shopping list runs over Reverb (websockets).
 
 - **Go** (`main.go`, `bootstrap/`, `routes/`): sign-in (`handlers/sessions`, `registrations`, `passwords`, `sociallogin`), the pages (`handlers/pages`), the plan endpoints (`handlers/planapi`, with `generation/`, `adjustment/`, `shopping/`, `swaps/`, `ai/`), the data gateway the pages read and write through (`dataapi/`), console commands and the schedule (`commands/`, `scheduled/`) and the live list's broadcasts (`shoppinglive/`).
 - **Database** (`database/migrations/sql/`): every table, function and row level security policy. Each request's queries run in a transaction as the `authenticated` role with the signed-in user's id (or as `service_role` for server jobs), so the policies decide access as before (`rls/`).
@@ -8,7 +8,7 @@ A [Laravel Go](https://laravel.com/go) app on PostgreSQL 16, self-hosted on Cool
 
 ## Setup
 
-Go 1.27 (`go.mod`; `GOTOOLCHAIN=auto` fetches it), Node 22 and PostgreSQL 16.
+Go 1.27 (`go.mod`; `GOTOOLCHAIN=auto` fetches it), Node 22 and PostgreSQL 18.
 
 ```bash
 npm install
@@ -57,7 +57,7 @@ The `Dockerfile` does the same in three stages and ships a small Alpine image ru
 
 1. **Server and project.** In Coolify, add the server (or use `localhost`), create a project (e.g. "Meal planner") and its `production` environment.
 2. **DNS.** Point two names at the server, e.g. `meals.example.com` (the app) and `ws.meals.example.com` (the websockets).
-3. **PostgreSQL.** In the project: **+ New → Database → PostgreSQL**, version **16** (image `postgres:16-alpine`), and start it. Copy its **internal** connection URL (`postgres://postgres:<password>@<container>:5432/postgres`); this is `DATABASE_URL`. Turn on its scheduled backups (**Backups**, e.g. daily, with S3 storage if you have one). Leave it unpublished: only the app reaches it.
+3. **PostgreSQL.** In the project: **+ New → Database → PostgreSQL**, version **18** (image `postgres:18-alpine`, Coolify's default), and start it. Copy its **internal** connection URL (`postgres://postgres:<password>@<container>:5432/postgres`); this is `DATABASE_URL`. Turn on its scheduled backups (**Backups**, e.g. daily, with S3 storage if you have one). Leave it unpublished: only the app reaches it.
 4. **Application.** **+ New → Public/Private Repository** (connect GitHub through a GitHub App for a private repository and automatic deploys), branch `main`, build pack **Docker Compose**, compose file `/docker-compose.yml`. Then, under **Advanced → Docker compose**, turn on **Connect to predefined network**: a Compose application has a network of its own, and without this the services cannot reach the PostgreSQL database by its internal URL.
 5. **Domains.** In the application's services: `app` gets `https://meals.example.com:8000`, `reverb` gets `https://ws.meals.example.com:8080` (the port after the domain is the container port Coolify's proxy sends to; it adds HTTPS). `scheduler` has none.
 6. **Environment variables** (the application's **Environment Variables**; Coolify lists the required ones from the compose file):
@@ -86,7 +86,7 @@ Nothing else is configured: the schedule runs in the `scheduler` service (no Coo
 `scripts/migrate-from-supabase.sh` copies everything from the Supabase database into the new one in one transaction: accounts (with their password hashes, which the app checks as they are, and the Google identity, so Google sign-in finds the same account) and every table of the `public` schema. Run it once, after the first deploy (so the tables exist) and before anyone signs up; it refuses a database that already has accounts.
 
 1. Stop using the old app (or put it in maintenance), so nothing changes during the copy.
-2. Get the Supabase connection string (Supabase dashboard → **Connect** → direct connection or session pooler, port 5432) and the new database's URL. To reach the Coolify database from your computer, make it publicly available for the move (in the database's settings, with a public port) and turn that off afterwards, or run the script on the Coolify server in a throwaway container on Coolify's network, where the internal URL works: `docker run --rm -it --network coolify -v "$PWD":/work -w /work postgres:16 bash`.
+2. Get the Supabase connection string (Supabase dashboard → **Connect** → direct connection or session pooler, port 5432) and the new database's URL. To reach the Coolify database from your computer, make it publicly available for the move (in the database's settings, with a public port) and turn that off afterwards, or run the script on the Coolify server in a throwaway container on Coolify's network, where the internal URL works: `docker run --rm -it --network coolify -v "$PWD":/work -w /work postgres:18 bash`.
 3. With `psql` 16 or newer installed:
 
    ```bash
@@ -101,7 +101,7 @@ Sessions are not copied, so everyone signs in once more. Password reset links se
 
 ## Database migrations
 
-Every schema change is SQL in `database/migrations/sql/`, applied in name order by `go run . migrate` (`database/migrations/migrations.go`). Deploys apply new ones before the app starts. The Supabase parts the policies rely on (the `anon`, `authenticated` and `service_role` roles, `auth.users`, `auth.uid()`) are created by the first migration (`20261001000000_supabase_compat.sql`), so a plain PostgreSQL 16 works.
+Every schema change is SQL in `database/migrations/sql/`, applied in name order by `go run . migrate` (`database/migrations/migrations.go`). Deploys apply new ones before the app starts. The Supabase parts the policies rely on (the `anon`, `authenticated` and `service_role` roles, `auth.users`, `auth.uid()`) are created by the first migration (`20261001000000_supabase_compat.sql`), so a plain PostgreSQL 18 works.
 
 ## Styling conventions
 
@@ -387,7 +387,7 @@ The seeded tips (`public.tips`, 15, with free-form `tags` and their English in `
 
 ## Testing and CI
 
-Node 22 (`.node-version`, `engines` in `package.json`, the `Dockerfile`) for the pages, Go 1.27 for the server, PostgreSQL 16 for both server and database tests.
+Node 22 (`.node-version`, `engines` in `package.json`, the `Dockerfile`) for the pages, Go 1.27 for the server, PostgreSQL 18 for both server and database tests.
 
 ```bash
 npm run lint           # ESLint, then the translation, theme color and layout breakpoint checks (see Linting)
@@ -397,7 +397,7 @@ npm run test:coverage  # the same, with a coverage report in coverage/ (open cov
 npm run build
 go vet ./...
 go test ./...          # Go unit and feature tests; the feature tests need DATABASE_URL (see below)
-npm run test:db        # pgTAP database tests on a plain PostgreSQL 16 server (see below)
+npm run test:db        # pgTAP database tests on a plain PostgreSQL 18 server (see below)
 ```
 
 ### Unit tests
@@ -417,7 +417,7 @@ DATABASE_URL=postgres://postgres:postgres@localhost:5432/meal_planner_test APP_K
 
 ### Database tests
 
-pgTAP tests live in `database/tests/`. `npm run test:db` (`scripts/test-db.sh`) runs them on any PostgreSQL 16 server with pgTAP and `pg_prove` (Debian and Ubuntu: `postgresql-16-pgtap` and `libtap-parser-sourcehandler-pgtap-perl`). It drops and creates the database `TEST_DATABASE` (default `meal_planner_test`), applies every migration with `go run . migrate` (as production does), adds pgTAP and runs every test. The server comes from the usual `PGHOST`, `PGPORT`, `PGUSER` and `PGPASSWORD`, as a superuser:
+pgTAP tests live in `database/tests/`. `npm run test:db` (`scripts/test-db.sh`) runs them on any PostgreSQL 18 server with pgTAP and `pg_prove` (Debian and Ubuntu, from the PostgreSQL apt repository: `postgresql-18-pgtap` and `libtap-parser-sourcehandler-pgtap-perl`). It drops and creates the database `TEST_DATABASE` (default `meal_planner_test`), applies every migration with `go run . migrate` (as production does), adds pgTAP and runs every test. The server comes from the usual `PGHOST`, `PGPORT`, `PGUSER` and `PGPASSWORD`, as a superuser:
 
 ```bash
 PGHOST=localhost PGUSER=postgres PGPASSWORD=postgres npm run test:db
@@ -428,7 +428,7 @@ PGHOST=localhost PGUSER=postgres PGPASSWORD=postgres npm run test:db
 `.github/workflows/ci.yml` (GitHub Actions) runs on every pull request, whatever its base branch (stories are stacked), and on pushes to `main`. A new push cancels the run still going for the same pull request or branch. Three jobs run side by side:
 
 - **Pages:** Node from `.node-version` with the npm cache, `npm ci`, `npm run lint`, `npm run typecheck`, `npm run test:coverage` (the coverage report is kept as the run's `coverage` artifact for 7 days) and `npm run build`.
-- **Server:** Go from `go.mod`, PostgreSQL 16 with pgTAP from Ubuntu's packages, a `gofmt` check, `go vet`, `go test ./...` and `scripts/test-db.sh`, so every migration is also applied to a fresh database on every pull request.
+- **Server:** Go from `go.mod`, PostgreSQL 18 with pgTAP from the PostgreSQL apt repository, a `gofmt` check, `go vet`, `go test ./...` and `scripts/test-db.sh`, so every migration is also applied to a fresh database on every pull request.
 - **Docker image:** builds the `Dockerfile`, so a deploy cannot fail on the image.
 
 No secrets are needed: the build and the tests use no Gemini key. To require the checks before merging, add the three jobs as required status checks in the branch protection of `main`.
