@@ -76,6 +76,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends postgresql-common
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y --no-install-recommends postgresql-18 postgresql-18-pgtap libtap-parser-sourcehandler-pgtap-perl
+          # The runner image turns off creating a cluster on install, so make one when it is missing.
+          pg_lsclusters --no-header | awk '$1 == "18" && $2 == "main" { found = 1 } END { exit !found }' || sudo pg_createcluster 18 main
           sudo pg_ctlcluster 18 main start
           echo "PGPORT=$(pg_lsclusters --no-header | awk '$1 == "18" && $2 == "main" { print $3 }')" >> "$GITHUB_ENV"
           sudo -u postgres psql -X -q -c "alter user postgres password 'postgres'"
