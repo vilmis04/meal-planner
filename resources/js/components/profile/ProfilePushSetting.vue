@@ -5,6 +5,11 @@ const { t } = useI18n();
 const { show } = useAppSnackbar();
 const { support, isAvailable, state, isBusy, refresh, enable, disable } = usePushNotifications();
 
+// The switch's own value, put back to the real state after every attempt: a refused or failed change would otherwise
+// leave it showing the position the person tapped.
+const isSwitchOn = ref(false);
+watch(state, (next) => (isSwitchOn.value = next === "on"), { immediate: true });
+
 onMounted(() => void refresh());
 
 const hint = computed(() => {
@@ -18,7 +23,9 @@ const hint = computed(() => {
 });
 
 async function handleChange(isOn: boolean | null) {
+  isSwitchOn.value = Boolean(isOn);
   const result = isOn ? await enable() : await disable();
+  isSwitchOn.value = state.value === "on";
   if (result === "failed") {
     show("profile.push.failed", "error");
   } else if (result === "done") {
@@ -36,7 +43,7 @@ async function handleChange(isOn: boolean | null) {
         <v-list-item-subtitle :class="$style.hint" data-testid="profile-push-hint">{{ hint }}</v-list-item-subtitle>
         <template #append>
           <v-switch
-            :model-value="state === 'on'"
+            :model-value="isSwitchOn"
             :disabled="support !== 'supported' || state === 'denied'"
             :loading="isBusy"
             :aria-label="t('profile.push.label')"
