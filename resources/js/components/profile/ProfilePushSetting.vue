@@ -81,6 +81,11 @@ async function handleChange(isOn: boolean | null) {
   padding-block: var(--space-2);
 }
 
+/* Keeps a wrapped hint clear of the switch. */
+.item :global(.v-list-item__append) {
+  padding-inline-start: var(--space-2);
+}
+
 .label {
   white-space: normal;
 }
