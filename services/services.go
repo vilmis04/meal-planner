@@ -2,16 +2,20 @@ package services
 
 import (
 	"context"
+	"log/slog"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
 
 	"app/ai"
+	"app/push"
 )
 
 type Services struct {
 	Gemini       *ai.Gemini
 	Broadcasting Broadcasting
+	// Push is off unless the three VAPID variables are set (see push.New); the app works the same without it.
+	Push *push.Sender
 }
 
 // Broadcasting is what the browser needs to reach the websocket server. The app secret stays on the server.
@@ -23,7 +27,13 @@ type Broadcasting struct {
 }
 
 func New(env *config.Env, app *laravel.App) Services {
+	pushSender := push.New(env.String("VAPID_PUBLIC_KEY", ""), env.String("VAPID_PRIVATE_KEY", ""), env.String("VAPID_SUBJECT", ""))
+	if problem := pushSender.Problem(); problem != "" {
+		slog.Warn(problem)
+	}
+
 	return Services{
+		Push: pushSender,
 		Gemini: ai.NewGemini(
 			env.String("GEMINI_API_KEY", ""),
 			// "gemini-flash-latest" follows Google's current Flash model; pin a version if answers drift...

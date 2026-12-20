@@ -39,6 +39,10 @@ x-app-environment: &app-environment
   RESEND_API_KEY: ${RESEND_API_KEY:-}
   GEMINI_API_KEY: ${GEMINI_API_KEY:-}
   GEMINI_MODEL: ${GEMINI_MODEL:-}
+  # Push notifications, optional: all three or none (README, "Installable app and notifications").
+  VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+  VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+  VAPID_SUBJECT: ${VAPID_SUBJECT:-}
 
 services:
   app:

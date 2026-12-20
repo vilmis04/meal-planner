@@ -4,6 +4,15 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="icon" href="/favicon.ico">
+        <!-- The installable app (X5): resources/js/plugins/pwa.ts registers the worker and keeps theme-color on the
+             page's theme. -->
+        <link rel="manifest" href="/manifest.webmanifest">
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+        <meta name="theme-color" content="{{if eq .Data.theme "dark"}}#15211B{{else}}#FFFFFF{{end}}">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-title" content="Meal Planner">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
         <script nonce="{{cspNonce}}">
             // "system" follows the OS before the first paint, so the canvas never flashes the other theme.
             (function (root) {

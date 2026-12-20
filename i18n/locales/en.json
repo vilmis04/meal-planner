@@ -1,6 +1,11 @@
 {
   "app": {
-    "name": "Meal Planner"
+    "name": "Meal Planner",
+    "update": {
+      "available": "A new version is available.",
+      "reload": "Reload",
+      "later": "Later"
+    }
   },
   "theme": {
     "switchToLight": "Switch to light theme",
@@ -659,6 +664,17 @@
       "light": "Light",
       "dark": "Dark",
       "system": "System"
+    },
+    "push": {
+      "title": "Notifications",
+      "label": "Notifications on this device",
+      "off": "Get a notification when your next plan is ready, even with the app closed.",
+      "on": "This device is notified when your next plan is ready.",
+      "denied": "Notifications are blocked for this site. Allow them in your browser's site settings, then try again.",
+      "needsInstall": "On iPhone and iPad, add Meal Planner to your Home Screen first (Share, then Add to Home Screen), and open it from there.",
+      "enabled": "Notifications turned on",
+      "disabled": "Notifications turned off",
+      "failed": "Could not change notifications. Try again."
     },
     "preferences": {
       "pageTitle": "Food preferences",

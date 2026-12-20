@@ -89,4 +89,9 @@ export default tseslint.config(
     files: ["shared/utils/localeFormat.ts", "i18n/pluralRules.ts"],
     rules: { "no-restricted-syntax": "off" },
   },
+  {
+    // The service worker (X5) runs in the worker's scope, not a page's.
+    files: ["public/sw.js"],
+    languageOptions: { globals: { ...globals.serviceworker } },
+  },
 );

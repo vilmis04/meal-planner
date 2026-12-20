@@ -21,6 +21,8 @@ import (
 	"app/dataapi"
 	"app/generation"
 	"app/planning"
+	"app/push"
+	"app/services"
 	"app/shopping"
 )
 
@@ -133,6 +135,7 @@ func runSchedule(ctx context.Context, generationStore *generation.Store, shoppin
 				logger.ErrorContext(ctx, "scheduled_plan_notify_failed", "planId", *planID, "error", err.Error())
 			} else {
 				logger.InfoContext(ctx, "scheduled_plan_notified", "planId", *planID, "notifiedCount", notified)
+				pushPlanCreated(ctx, logger, *planID)
 			}
 		}
 		return result, true
@@ -198,8 +201,62 @@ func runSchedule(ctx context.Context, generationStore *generation.Store, shoppin
 		StatusCreated, planID, generated.Status, list.Status, &notified
 	logger.InfoContext(ctx, "scheduled_plan_created", "planId", *planID, "generation", generated.Status,
 		"shoppingList", list.Status, "notifiedCount", notified)
+	pushPlanCreated(ctx, logger, *planID)
 
 	return result, true
+}
+
+type pushTarget struct {
+	Endpoint string `json:"endpoint"`
+	P256dh   string `json:"p256dh"`
+	Auth     string `json:"auth"`
+	Locale   string `json:"locale"`
+}
+
+// pushPlanCreated sends a push (X5) to every device of the people told about the plan. It is a courtesy on top of the
+// in-app notice: with push off it does nothing, and a failure is logged and never fails the schedule. A device the
+// push service no longer knows is forgotten.
+func pushPlanCreated(ctx context.Context, logger *slog.Logger, planID string) {
+	sender := services.From(ctx).Push
+	if !sender.IsConfigured() {
+		return
+	}
+
+	targets, err := dataapi.Rows[[]pushTarget](dataapi.AsService(ctx, func(ctx context.Context) dataapi.Result {
+		arguments, _ := json.Marshal(map[string]string{"target_plan_id": planID})
+		return dataapi.Call(ctx, "plan_created_push_targets", arguments)
+	}))
+	if err != nil {
+		logger.ErrorContext(ctx, "scheduled_plan_push_failed", "planId", planID, "error", err.Error())
+		return
+	}
+
+	sent, gone, failed := 0, 0, 0
+	for _, target := range targets {
+		err := sender.Send(ctx, push.Subscription{Endpoint: target.Endpoint, P256dh: target.P256dh, Auth: target.Auth},
+			push.PlanCreated(target.Locale, planID))
+		switch {
+		case err == nil:
+			sent++
+		case errors.Is(err, push.ErrGone):
+			gone++
+			forgetPushEndpoint(ctx, logger, target.Endpoint)
+		default:
+			failed++
+			logger.WarnContext(ctx, "scheduled_plan_push_failed", "planId", planID, "error", err.Error())
+		}
+	}
+	logger.InfoContext(ctx, "scheduled_plan_pushed", "planId", planID, "sentCount", sent, "goneCount", gone, "failedCount", failed)
+}
+
+func forgetPushEndpoint(ctx context.Context, logger *slog.Logger, endpoint string) {
+	result := dataapi.AsService(ctx, func(ctx context.Context) dataapi.Result {
+		arguments, _ := json.Marshal(map[string]string{"target_endpoint": endpoint})
+		return dataapi.Call(ctx, "delete_push_subscription_endpoint", arguments)
+	})
+	if result.Error != nil {
+		logger.WarnContext(ctx, "push_subscription_delete_failed", "error", result.Error.Message)
+	}
 }
 
 // notifyPlanCreated tells the people a plan concerns about it; create_plan_created_notifications() decides who.

@@ -148,7 +148,7 @@ Rules:
 
 - **i18n:** vue-i18n, LT and EN, browser language then cookie then profile, EN fallback; a language picked while signed out is saved to the profile at the next sign-in instead (X1a). The switcher is in the app bar of both layouts. `npm run lint` refuses literal template text and runs `npm run i18n:check` (missing keys, placeholders, plural forms, keys the code names); CI runs it (X2).
 - **Theming:** existing Vuetify themes plus CSS tokens; the server reads the cookie into the root view to avoid a flash. "System" (the default) is rendered from the `Sec-CH-Prefers-Color-Scheme` client hint or the last reported OS theme, and an inline head script sets the OS theme before the body paints (X1d). A signed-out choice is saved to the profile at sign-in, as for the language. `npm run theme:check` (in `npm run lint`) refuses colors that are not theme tokens.
-- **Responsive/mobile-first:** shared layout shell, breakpoints and layout components (X4, README "Responsive layout"); consider making the app installable (PWA manifest, offline-tolerant shopping list view) as a later improvement, since shopping happens in stores with weak signal.
+- **Responsive/mobile-first:** shared layout shell, breakpoints and layout components (X4, README "Responsive layout"); the app is installable (X5: manifest, a network-first service worker served uncached with the build version, update prompts, optional Web Push for new plans; README "Installable app and notifications"). An offline-tolerant shopping list view remains a later improvement, since shopping happens in stores with weak signal.
 - **Performance:** recipes are static-ish, so cache reads (HTTP cache headers or in-memory with short TTL); paginate and index by `meal_type`; generation loads only candidate recipes.
 - **Accessibility:** Vuetify defaults, 44 px targets, contrast checked in both themes.
 - **Observability:** structured logs, health endpoint, error tracking (optional self-hosted tool such as GlitchTip or Sentry on Coolify).
@@ -185,4 +185,4 @@ Rules:
 | 2 | Plan, list and preference tables with RLS, `shopping` pure module, ingredient canonicalisation and translation tables. |
 | 3 | `planner` module and generate endpoint, Realtime for lists. |
 | 4 | Gemini integration and swap batch script, scheduled job endpoint, notification table. |
-| 5 | Insight queries/views, optional PWA install and offline list view. |
+| 5 | Insight queries/views, PWA install with update prompts and optional push (X5); offline list view later. |
