@@ -8,6 +8,8 @@ defineProps<{
   recipes: DeepReadonly<RecipeSummary[]>;
   // Where a row opens its recipe; the list keeps the meal filter in the address, so the link must carry it.
   linkTo: (recipe: DeepReadonly<RecipeSummary>) => RouteLocationRaw;
+  // Shown instead of the default "no recipes yet" when the list is empty, e.g. because a search matched nothing.
+  emptyText?: string;
 }>();
 
 const { t } = useI18n();
@@ -15,7 +17,7 @@ const { t } = useI18n();
 
 <template>
   <p v-if="recipes.length === 0" :class="$style.empty" data-testid="recipe-list-empty">
-    {{ t("recipes.list.empty") }}
+    {{ emptyText ?? t("recipes.list.empty") }}
   </p>
   <ul v-else :class="$style.list" :aria-label="t('recipes.list.label')" data-testid="recipe-list">
     <li v-for="recipe in recipes" :key="recipe.id">

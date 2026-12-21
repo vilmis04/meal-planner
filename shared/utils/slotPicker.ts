@@ -46,6 +46,16 @@ export function normalizeSearch(text: string): string {
     .trim();
 }
 
+// Every word of the search somewhere in the name, in any order; an empty search matches every name.
+// The words are split once, so a list filter calls the returned check per recipe without redoing it.
+export function createNameMatcher(query: string): (name: string) => boolean {
+  const words = normalizeSearch(query).split(" ").filter(Boolean);
+  return (name) => {
+    const normalizedName = normalizeSearch(name);
+    return words.every((word) => normalizedName.includes(word));
+  };
+}
+
 // The recipes a slot can take: its own meal type only, every word of the search somewhere in the name, by name.
 // The slot's current recipe comes first, so the choice that is already made is on top.
 export function filterSlotRecipes<T extends PickableRecipe>(
@@ -54,15 +64,12 @@ export function filterSlotRecipes<T extends PickableRecipe>(
   query: string,
   options: { currentRecipeId?: string | null; locale?: string } = {},
 ): T[] {
-  const words = normalizeSearch(query).split(" ").filter(Boolean);
+  const matchesName = createNameMatcher(query);
   const collator = new Intl.Collator(options.locale, { sensitivity: "base" });
 
   return recipes
     .filter((recipe) => recipe.mealType === mealType)
-    .filter((recipe) => {
-      const name = normalizeSearch(recipe.name);
-      return words.every((word) => name.includes(word));
-    })
+    .filter((recipe) => matchesName(recipe.name))
     .sort((a, b) => {
       const aCurrent = a.id === options.currentRecipeId ? 0 : 1;
       const bCurrent = b.id === options.currentRecipeId ? 0 : 1;
