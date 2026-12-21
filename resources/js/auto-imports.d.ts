@@ -144,6 +144,7 @@ declare global {
   const countSlotRecipes: typeof import('../../shared/utils/slotPicker').countSlotRecipes
   const createApp: typeof import('vue').createApp
   const createCoalescedRunner: typeof import('./utils/createCoalescedRunner').createCoalescedRunner
+  const createNameMatcher: typeof import('../../shared/utils/slotPicker').createNameMatcher
   const createOrderedSender: typeof import('./utils/createOrderedSender').createOrderedSender
   const createPwaUpdater: typeof import('./utils/pwaUpdater').createPwaUpdater
   const createSeededRandom: typeof import('../../shared/utils/seededRandom').createSeededRandom
@@ -658,6 +659,7 @@ declare module 'vue' {
     readonly countSlotRecipes: UnwrapRef<typeof import('../../shared/utils/slotPicker')['countSlotRecipes']>
     readonly createApp: UnwrapRef<typeof import('vue')['createApp']>
     readonly createCoalescedRunner: UnwrapRef<typeof import('./utils/createCoalescedRunner')['createCoalescedRunner']>
+    readonly createNameMatcher: UnwrapRef<typeof import('../../shared/utils/slotPicker')['createNameMatcher']>
     readonly createOrderedSender: UnwrapRef<typeof import('./utils/createOrderedSender')['createOrderedSender']>
     readonly createPwaUpdater: UnwrapRef<typeof import('./utils/pwaUpdater')['createPwaUpdater']>
     readonly createSeededRandom: UnwrapRef<typeof import('../../shared/utils/seededRandom')['createSeededRandom']>

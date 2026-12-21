@@ -609,6 +609,8 @@
     "list": {
       "label": "Receptai",
       "empty": "Čia receptų dar nėra.",
+      "noMatch": "Nėra receptų, atitinkančių „{query}“.",
+      "search": "Ieškoti receptų",
       "choose": "Pasirinkite receptą, kad pamatytumėte ingredientus ir gaminimo eigą."
     },
     "detail": {

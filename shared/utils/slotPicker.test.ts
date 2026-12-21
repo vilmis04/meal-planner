@@ -10,6 +10,7 @@ import {
   getRecentlyPlannedRecipes,
   groupHatedRecipes,
   matchesRecipeFilters,
+  createNameMatcher,
   normalizeSearch,
 } from "./slotPicker";
 import type { PlanHistoryEntry, RecipeFilterContext } from "./slotPicker.types";
@@ -36,6 +37,18 @@ describe("normalizeSearch", () => {
   it("drops case, Lithuanian accents and extra spaces", () => {
     expect(normalizeSearch("  Kiaušiniai   SU  avokadu ")).toBe("kiausiniai su avokadu");
     expect(normalizeSearch("ĄČĘĖĮŠŲŪŽ")).toBe("aceeisuuz");
+  });
+});
+
+describe("createNameMatcher", () => {
+  it("matches every word in any order, without case or accents", () => {
+    const matchesName = createNameMatcher("  SRIUBA vistienos ");
+    expect(matchesName("Vištienos sriuba")).toBe(true);
+    expect(matchesName("Pomidorų sriuba")).toBe(false);
+  });
+
+  it("matches every name when the search is empty", () => {
+    expect(createNameMatcher("   ")("Bet kas")).toBe(true);
   });
 });
 

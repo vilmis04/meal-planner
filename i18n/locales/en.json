@@ -609,6 +609,8 @@
     "list": {
       "label": "Recipes",
       "empty": "No recipes here yet.",
+      "noMatch": "No recipes match “{query}”.",
+      "search": "Search recipes",
       "choose": "Choose a recipe to see its ingredients and instructions."
     },
     "detail": {
