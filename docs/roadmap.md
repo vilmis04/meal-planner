@@ -41,7 +41,8 @@ Done when: a vegetarian and a full-diet member can share a plan with swap-adjust
 
 ## Phase 5: Insights and polish
 - I1 shop insights, I1a store recommendations on the list, I1b online shop integration spike (integration itself is post-MVP), I2 preference insights, I3 optional AI plan polish
-- Backlog candidates: personal calorie targets, multiple households, user-created recipes, pantry inventory, export/print of lists, native-feeling mobile (PWA) experience.
+- X5 installable app (PWA) with update prompts and optional push notifications for new plans
+- Backlog candidates: personal calorie targets, multiple households, user-created recipes, pantry inventory, export/print of lists, offline reading of the shopping list.
 
 ## Sequencing notes
 - Mobile-first layout (X4) is also set up in Phase 1 and is part of every later story's acceptance (phone and desktop widths).

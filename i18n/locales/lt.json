@@ -1,6 +1,11 @@
 {
   "app": {
-    "name": "Meal Planner"
+    "name": "Meal Planner",
+    "update": {
+      "available": "Yra nauja versija.",
+      "reload": "Atnaujinti",
+      "later": "Vėliau"
+    }
   },
   "theme": {
     "switchToLight": "Įjungti šviesią temą",
@@ -659,6 +664,17 @@
       "light": "Šviesi",
       "dark": "Tamsi",
       "system": "Sistemos"
+    },
+    "push": {
+      "title": "Pranešimai",
+      "label": "Pranešimai šiame įrenginyje",
+      "off": "Gaukite pranešimą, kai kitas planas bus paruoštas, net kai programa uždaryta.",
+      "on": "Šis įrenginys gaus pranešimą, kai kitas planas bus paruoštas.",
+      "denied": "Šiai svetainei pranešimai užblokuoti. Leiskite juos naršyklės svetainės nustatymuose ir bandykite dar kartą.",
+      "needsInstall": "„iPhone“ ir „iPad“ įrenginiuose pirmiausia pridėkite „Meal Planner“ prie pradžios ekrano (Bendrinti, tada „Į pradžios ekraną“) ir atidarykite iš ten.",
+      "enabled": "Pranešimai įjungti",
+      "disabled": "Pranešimai išjungti",
+      "failed": "Nepavyko pakeisti pranešimų nustatymo. Bandykite dar kartą."
     },
     "preferences": {
       "pageTitle": "Maisto nuostatos",

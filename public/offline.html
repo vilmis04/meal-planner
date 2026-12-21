@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Shown by the service worker (public/sw.js) when a page cannot load for want of a connection (X5). It is a plain
+     page, cached when the worker installs, so it needs nothing from the server: both languages are here, and the one
+     the person uses is picked from the app's locale cookie, else the browser's language. The colors are the theme's
+     (resources/theme.ts), light and dark by the system setting. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meal Planner</title>
+    <link rel="icon" href="/favicon.ico">
+    <style>
+      :root {
+        color-scheme: light dark;
+        --background: #F4F6F3;
+        --surface: #FFFFFF;
+        --text: #15211B;
+        --muted: #5A6B62;
+        --border: #DDE4DE;
+        --primary: #0B6B43;
+        --on-primary: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background: #0D1612;
+          --surface: #15211B;
+          --text: #F1F7F3;
+          --muted: #98AA9F;
+          --border: #26382F;
+          --primary: #6FD39C;
+          --on-primary: #062A1A;
+        }
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        place-items: center;
+        background: var(--background);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+
+      main {
+        box-sizing: border-box;
+        width: min(100% - 32px, 420px);
+        padding: 32px 24px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--surface);
+        text-align: center;
+      }
+
+      img {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+      }
+
+      h1 {
+        margin: 16px 0 8px;
+        font-size: 22px;
+      }
+
+      p {
+        margin: 0 0 24px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      button {
+        min-height: 44px;
+        padding: 0 24px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--primary);
+        color: var(--on-primary);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      [data-lang]:not([data-lang="en"]) {
+        display: none;
+      }
+
+      html[lang="lt"] [data-lang="en"] {
+        display: none;
+      }
+
+      html[lang="lt"] [data-lang="lt"] {
+        display: revert;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icons/icon-192.png" alt="">
+      <h1 data-lang="en">You are offline</h1>
+      <h1 data-lang="lt">Nėra interneto ryšio</h1>
+      <p data-lang="en">Meal Planner needs a connection to load this page. Check your connection and try again.</p>
+      <p data-lang="lt">Šiam puslapiui įkelti reikia interneto. Patikrinkite ryšį ir bandykite dar kartą.</p>
+      <button type="button" data-lang="en" onclick="location.reload()">Try again</button>
+      <button type="button" data-lang="lt" onclick="location.reload()">Bandyti dar kartą</button>
+    </main>
+    <script>
+      (function (root) {
+        var cookie = document.cookie.match(/(?:^|; )locale=(en|lt)(?:;|$)/);
+        var language = cookie ? cookie[1] : (navigator.language || "").slice(0, 2) === "lt" ? "lt" : "en";
+        root.lang = language;
+        document.title = language === "lt" ? "Nėra ryšio · Meal Planner" : "Offline · Meal Planner";
+      })(document.documentElement);
+      // Back to the app as soon as the connection returns.
+      window.addEventListener("online", function () {
+        location.reload();
+      });
+    </script>
+  </body>
+</html>

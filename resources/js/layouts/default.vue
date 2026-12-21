@@ -21,6 +21,7 @@ const { t } = useI18n();
 
     <AppNavigation />
     <AppSnackbar />
+    <AppUpdatePrompt />
   </v-app>
 </template>
 

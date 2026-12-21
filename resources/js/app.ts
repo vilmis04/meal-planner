@@ -9,6 +9,7 @@ import { createPageResolver } from "~/compat/pages";
 import type { PageModule } from "~/compat/pages";
 import { setupHouseholdReset } from "~/plugins/household";
 import { setupProfileSync } from "~/plugins/profile";
+import { setupPwa } from "~/plugins/pwa";
 import { vuetify } from "~/plugins/vuetify";
 
 void createInertiaApp({
@@ -29,6 +30,7 @@ void createInertiaApp({
 
     syncRootColorScheme();
     setupHouseholdReset();
+    setupPwa(props.initialPage.props);
     // The profile's language and theme apply before the first paint, so the page never flips after it.
     await setupProfileSync(readSessionUser(props.initialPage.props)?.id);
 

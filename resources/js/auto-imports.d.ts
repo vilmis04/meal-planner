@@ -91,6 +91,7 @@ declare global {
   const PROFILE_COLUMNS: typeof import('./utils/profile').PROFILE_COLUMNS
   const PROMPT_VERSION: typeof import('../../shared/utils/proteinSwap').PROMPT_VERSION
   const PROTEINS: typeof import('../../shared/utils/diet').PROTEINS
+  const PWA_UPDATE_CHECK_INTERVAL_MS: typeof import('./utils/pwaUpdater').PWA_UPDATE_CHECK_INTERVAL_MS
   const RECIPE_DETAIL_COLUMNS: typeof import('./utils/recipe').RECIPE_DETAIL_COLUMNS
   const RECIPE_FILTERS: typeof import('../../shared/utils/slotPicker').RECIPE_FILTERS
   const RECIPE_LIST_COLUMNS: typeof import('./utils/recipe').RECIPE_LIST_COLUMNS
@@ -102,6 +103,7 @@ declare global {
   const RECIPE_RATING_PAGE_SIZE: typeof import('./utils/recipeRating').RECIPE_RATING_PAGE_SIZE
   const REMOTE_ECHO_WAIT_MS: typeof import('./utils/createShoppingItemFieldGuards').REMOTE_ECHO_WAIT_MS
   const SEED_LIMIT: typeof import('../../shared/utils/seededRandom').SEED_LIMIT
+  const SERVICE_WORKER_URL: typeof import('./utils/pwaUpdater').SERVICE_WORKER_URL
   const SHOPPING_ITEM_ERROR_KEY_BY_MESSAGE: typeof import('./utils/getShoppingItemErrorKey').SHOPPING_ITEM_ERROR_KEY_BY_MESSAGE
   const SHOPPING_ITEM_SAVE_FAILED_KEY: typeof import('./utils/getShoppingItemErrorKey').SHOPPING_ITEM_SAVE_FAILED_KEY
   const SHOPPING_ITEM_SOURCES: typeof import('../../shared/utils/shoppingList').SHOPPING_ITEM_SOURCES
@@ -109,6 +111,7 @@ declare global {
   const SHOPPING_LIST_COLUMNS: typeof import('./utils/shoppingList').SHOPPING_LIST_COLUMNS
   const SHOP_HINT_KINDS: typeof import('./utils/shoppingListShopHints').SHOP_HINT_KINDS
   const SHOP_NAME_MAX_LENGTH: typeof import('../../shared/utils/shop').SHOP_NAME_MAX_LENGTH
+  const SKIP_WAITING_MESSAGE: typeof import('./utils/pwaUpdater').SKIP_WAITING_MESSAGE
   const SLOT_ERROR_KEY_BY_MESSAGE: typeof import('./utils/getMealPlanErrorKey').SLOT_ERROR_KEY_BY_MESSAGE
   const SLOT_FILL_NOTES: typeof import('../../shared/utils/planGenerator').SLOT_FILL_NOTES
   const SLOT_SAVE_FAILED_KEY: typeof import('./utils/getMealPlanErrorKey').SLOT_SAVE_FAILED_KEY
@@ -142,10 +145,12 @@ declare global {
   const createApp: typeof import('vue').createApp
   const createCoalescedRunner: typeof import('./utils/createCoalescedRunner').createCoalescedRunner
   const createOrderedSender: typeof import('./utils/createOrderedSender').createOrderedSender
+  const createPwaUpdater: typeof import('./utils/pwaUpdater').createPwaUpdater
   const createSeededRandom: typeof import('../../shared/utils/seededRandom').createSeededRandom
   const createShoppingItemFieldGuards: typeof import('./utils/createShoppingItemFieldGuards').createShoppingItemFieldGuards
   const createdInviteRowsSchema: typeof import('./utils/householdInvite').createdInviteRowsSchema
   const customRef: typeof import('vue').customRef
+  const decodeServerKey: typeof import('./utils/pushSubscription').decodeServerKey
   const defineAsyncComponent: typeof import('vue').defineAsyncComponent
   const defineComponent: typeof import('vue').defineComponent
   const doPlansOverlap: typeof import('../../shared/utils/planAlongside').doPlansOverlap
@@ -212,6 +217,7 @@ declare global {
   const getPlanServings: typeof import('../../shared/utils/mealPlan').getPlanServings
   const getPlanTimeline: typeof import('../../shared/utils/mealPlan').getPlanTimeline
   const getPlanTips: typeof import('../../shared/utils/tips').getPlanTips
+  const getPushSupport: typeof import('./utils/pushSubscription').getPushSupport
   const getRecentlyPlannedRecipes: typeof import('../../shared/utils/slotPicker').getRecentlyPlannedRecipes
   const getRecipeTips: typeof import('../../shared/utils/tips').getRecipeTips
   const getRemainingPlanPeriod: typeof import('../../shared/utils/planAlongside').getRemainingPlanPeriod
@@ -243,6 +249,7 @@ declare global {
   const interpretAdjustmentResponseSchema: typeof import('./utils/planAdjustmentRules').interpretAdjustmentResponseSchema
   const invitePreviewRowsSchema: typeof import('./utils/householdInvite').invitePreviewRowsSchema
   const isAmountEditable: typeof import('../../shared/utils/shoppingItemEdit').isAmountEditable
+  const isAppleMobileDevice: typeof import('./utils/pushSubscription').isAppleMobileDevice
   const isIsoDate: typeof import('../../shared/utils/mealPlan').isIsoDate
   const isJoinPath: typeof import('../../shared/utils/joinPath').isJoinPath
   const isNutritionComplete: typeof import('../../shared/utils/nutrition').isNutritionComplete
@@ -253,6 +260,7 @@ declare global {
   const isReadonly: typeof import('vue').isReadonly
   const isRecipeCompatible: typeof import('../../shared/utils/diet').isRecipeCompatible
   const isRef: typeof import('vue').isRef
+  const isSameServerKey: typeof import('./utils/pushSubscription').isSameServerKey
   const isShallow: typeof import('vue').isShallow
   const isShoppingListCatchUpNeeded: typeof import('./utils/shoppingListLiveMerge').isShoppingListCatchUpNeeded
   const keepsAmount: typeof import('../../shared/utils/recipeSwap').keepsAmount
@@ -314,6 +322,7 @@ declare global {
   const purchaseColumnsSchema: typeof import('./utils/shoppingList').purchaseColumnsSchema
   const reactive: typeof import('vue').reactive
   const readAmountInput: typeof import('../../shared/utils/shoppingItemEdit').readAmountInput
+  const readPushPublicKey: typeof import('./utils/pushSubscription').readPushPublicKey
   const readSessionUser: typeof import('./composables/useSupabaseUser').readSessionUser
   const readThemePreference: typeof import('./utils/themePreference').readThemePreference
   const readonly: typeof import('vue').readonly
@@ -353,6 +362,7 @@ declare global {
   const swapSlotResponseSchema: typeof import('./utils/mealPlan').swapSlotResponseSchema
   const swapTranslationResponseSchema: typeof import('../../shared/utils/proteinSwap.schema').swapTranslationResponseSchema
   const swappedProteins: typeof import('../../shared/utils/proteinSwap').swappedProteins
+  const syncPushSubscription: typeof import('./composables/usePushNotifications').syncPushSubscription
   const syncRootColorScheme: typeof import('./composables/useAppTheme').syncRootColorScheme
   const tipIngredientRowsSchema: typeof import('./utils/tip').tipIngredientRowsSchema
   const tipRowsSchema: typeof import('./utils/tip').tipRowsSchema
@@ -398,6 +408,7 @@ declare global {
   const usePreferenceInsights: typeof import('./composables/usePreferenceInsights').usePreferenceInsights
   const useProfile: typeof import('./composables/useProfile').useProfile
   const useProfileSettings: typeof import('./composables/useProfileSettings').useProfileSettings
+  const usePushNotifications: typeof import('./composables/usePushNotifications').usePushNotifications
   const useRecipeNutrition: typeof import('./composables/useRecipeNutrition').useRecipeNutrition
   const useRecipeRatings: typeof import('./composables/useRecipeRatings').useRecipeRatings
   const useRecipeSwap: typeof import('./composables/useRecipeSwap').useRecipeSwap
@@ -440,11 +451,20 @@ declare global {
   export type { Component, Slot, Slots, ComponentPublicInstance, ComputedRef, DirectiveBinding, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, InjectionKey, PropType, Ref, ShallowRef, MaybeRef, MaybeRefOrGetter, VNode, WritableComputedRef } from 'vue'
   import('vue')
   // @ts-ignore
+  export type { PushState, PushChangeResult } from './composables/usePushNotifications'
+  import('./composables/usePushNotifications')
+  // @ts-ignore
   export type { SessionUser } from './composables/useSupabaseUser'
   import('./composables/useSupabaseUser')
   // @ts-ignore
   export type { AuthError, AuthResponse } from './utils/authRequests'
   import('./utils/authRequests')
+  // @ts-ignore
+  export type { PushSupport, PushSupportEnvironment } from './utils/pushSubscription'
+  import('./utils/pushSubscription')
+  // @ts-ignore
+  export type { PwaUpdaterEnvironment } from './utils/pwaUpdater'
+  import('./utils/pwaUpdater')
   // @ts-ignore
   export type { Protein, Diet } from '../../shared/utils/diet'
   import('../../shared/utils/diet')
@@ -591,6 +611,7 @@ declare module 'vue' {
     readonly PLAN_TIP_TAG: UnwrapRef<typeof import('../../shared/utils/tips')['PLAN_TIP_TAG']>
     readonly PROFILE_COLUMNS: UnwrapRef<typeof import('./utils/profile')['PROFILE_COLUMNS']>
     readonly PROTEINS: UnwrapRef<typeof import('../../shared/utils/diet')['PROTEINS']>
+    readonly PWA_UPDATE_CHECK_INTERVAL_MS: UnwrapRef<typeof import('./utils/pwaUpdater')['PWA_UPDATE_CHECK_INTERVAL_MS']>
     readonly RECIPE_DETAIL_COLUMNS: UnwrapRef<typeof import('./utils/recipe')['RECIPE_DETAIL_COLUMNS']>
     readonly RECIPE_FILTERS: UnwrapRef<typeof import('../../shared/utils/slotPicker')['RECIPE_FILTERS']>
     readonly RECIPE_LIST_COLUMNS: UnwrapRef<typeof import('./utils/recipe')['RECIPE_LIST_COLUMNS']>
@@ -602,6 +623,7 @@ declare module 'vue' {
     readonly RECIPE_RATING_PAGE_SIZE: UnwrapRef<typeof import('./utils/recipeRating')['RECIPE_RATING_PAGE_SIZE']>
     readonly REMOTE_ECHO_WAIT_MS: UnwrapRef<typeof import('./utils/createShoppingItemFieldGuards')['REMOTE_ECHO_WAIT_MS']>
     readonly SEED_LIMIT: UnwrapRef<typeof import('../../shared/utils/seededRandom')['SEED_LIMIT']>
+    readonly SERVICE_WORKER_URL: UnwrapRef<typeof import('./utils/pwaUpdater')['SERVICE_WORKER_URL']>
     readonly SHOPPING_ITEM_ERROR_KEY_BY_MESSAGE: UnwrapRef<typeof import('./utils/getShoppingItemErrorKey')['SHOPPING_ITEM_ERROR_KEY_BY_MESSAGE']>
     readonly SHOPPING_ITEM_SAVE_FAILED_KEY: UnwrapRef<typeof import('./utils/getShoppingItemErrorKey')['SHOPPING_ITEM_SAVE_FAILED_KEY']>
     readonly SHOPPING_ITEM_SOURCES: UnwrapRef<typeof import('../../shared/utils/shoppingList')['SHOPPING_ITEM_SOURCES']>
@@ -609,6 +631,7 @@ declare module 'vue' {
     readonly SHOPPING_LIST_COLUMNS: UnwrapRef<typeof import('./utils/shoppingList')['SHOPPING_LIST_COLUMNS']>
     readonly SHOP_HINT_KINDS: UnwrapRef<typeof import('./utils/shoppingListShopHints')['SHOP_HINT_KINDS']>
     readonly SHOP_NAME_MAX_LENGTH: UnwrapRef<typeof import('../../shared/utils/shop')['SHOP_NAME_MAX_LENGTH']>
+    readonly SKIP_WAITING_MESSAGE: UnwrapRef<typeof import('./utils/pwaUpdater')['SKIP_WAITING_MESSAGE']>
     readonly SLOT_ERROR_KEY_BY_MESSAGE: UnwrapRef<typeof import('./utils/getMealPlanErrorKey')['SLOT_ERROR_KEY_BY_MESSAGE']>
     readonly SLOT_FILL_NOTES: UnwrapRef<typeof import('../../shared/utils/planGenerator')['SLOT_FILL_NOTES']>
     readonly SLOT_SAVE_FAILED_KEY: UnwrapRef<typeof import('./utils/getMealPlanErrorKey')['SLOT_SAVE_FAILED_KEY']>
@@ -636,10 +659,12 @@ declare module 'vue' {
     readonly createApp: UnwrapRef<typeof import('vue')['createApp']>
     readonly createCoalescedRunner: UnwrapRef<typeof import('./utils/createCoalescedRunner')['createCoalescedRunner']>
     readonly createOrderedSender: UnwrapRef<typeof import('./utils/createOrderedSender')['createOrderedSender']>
+    readonly createPwaUpdater: UnwrapRef<typeof import('./utils/pwaUpdater')['createPwaUpdater']>
     readonly createSeededRandom: UnwrapRef<typeof import('../../shared/utils/seededRandom')['createSeededRandom']>
     readonly createShoppingItemFieldGuards: UnwrapRef<typeof import('./utils/createShoppingItemFieldGuards')['createShoppingItemFieldGuards']>
     readonly createdInviteRowsSchema: UnwrapRef<typeof import('./utils/householdInvite')['createdInviteRowsSchema']>
     readonly customRef: UnwrapRef<typeof import('vue')['customRef']>
+    readonly decodeServerKey: UnwrapRef<typeof import('./utils/pushSubscription')['decodeServerKey']>
     readonly defineAsyncComponent: UnwrapRef<typeof import('vue')['defineAsyncComponent']>
     readonly defineComponent: UnwrapRef<typeof import('vue')['defineComponent']>
     readonly doPlansOverlap: UnwrapRef<typeof import('../../shared/utils/planAlongside')['doPlansOverlap']>
@@ -705,6 +730,7 @@ declare module 'vue' {
     readonly getPlanServings: UnwrapRef<typeof import('../../shared/utils/mealPlan')['getPlanServings']>
     readonly getPlanTimeline: UnwrapRef<typeof import('../../shared/utils/mealPlan')['getPlanTimeline']>
     readonly getPlanTips: UnwrapRef<typeof import('../../shared/utils/tips')['getPlanTips']>
+    readonly getPushSupport: UnwrapRef<typeof import('./utils/pushSubscription')['getPushSupport']>
     readonly getRecentlyPlannedRecipes: UnwrapRef<typeof import('../../shared/utils/slotPicker')['getRecentlyPlannedRecipes']>
     readonly getRecipeTips: UnwrapRef<typeof import('../../shared/utils/tips')['getRecipeTips']>
     readonly getRemainingPlanPeriod: UnwrapRef<typeof import('../../shared/utils/planAlongside')['getRemainingPlanPeriod']>
@@ -736,6 +762,7 @@ declare module 'vue' {
     readonly interpretAdjustmentResponseSchema: UnwrapRef<typeof import('./utils/planAdjustmentRules')['interpretAdjustmentResponseSchema']>
     readonly invitePreviewRowsSchema: UnwrapRef<typeof import('./utils/householdInvite')['invitePreviewRowsSchema']>
     readonly isAmountEditable: UnwrapRef<typeof import('../../shared/utils/shoppingItemEdit')['isAmountEditable']>
+    readonly isAppleMobileDevice: UnwrapRef<typeof import('./utils/pushSubscription')['isAppleMobileDevice']>
     readonly isIsoDate: UnwrapRef<typeof import('../../shared/utils/mealPlan')['isIsoDate']>
     readonly isJoinPath: UnwrapRef<typeof import('../../shared/utils/joinPath')['isJoinPath']>
     readonly isNutritionComplete: UnwrapRef<typeof import('../../shared/utils/nutrition')['isNutritionComplete']>
@@ -746,6 +773,7 @@ declare module 'vue' {
     readonly isReadonly: UnwrapRef<typeof import('vue')['isReadonly']>
     readonly isRecipeCompatible: UnwrapRef<typeof import('../../shared/utils/diet')['isRecipeCompatible']>
     readonly isRef: UnwrapRef<typeof import('vue')['isRef']>
+    readonly isSameServerKey: UnwrapRef<typeof import('./utils/pushSubscription')['isSameServerKey']>
     readonly isShallow: UnwrapRef<typeof import('vue')['isShallow']>
     readonly isShoppingListCatchUpNeeded: UnwrapRef<typeof import('./utils/shoppingListLiveMerge')['isShoppingListCatchUpNeeded']>
     readonly keepsAmount: UnwrapRef<typeof import('../../shared/utils/recipeSwap')['keepsAmount']>
@@ -805,6 +833,7 @@ declare module 'vue' {
     readonly purchaseColumnsSchema: UnwrapRef<typeof import('./utils/shoppingList')['purchaseColumnsSchema']>
     readonly reactive: UnwrapRef<typeof import('vue')['reactive']>
     readonly readAmountInput: UnwrapRef<typeof import('../../shared/utils/shoppingItemEdit')['readAmountInput']>
+    readonly readPushPublicKey: UnwrapRef<typeof import('./utils/pushSubscription')['readPushPublicKey']>
     readonly readSessionUser: UnwrapRef<typeof import('./composables/useSupabaseUser')['readSessionUser']>
     readonly readThemePreference: UnwrapRef<typeof import('./utils/themePreference')['readThemePreference']>
     readonly readonly: UnwrapRef<typeof import('vue')['readonly']>
@@ -840,6 +869,7 @@ declare module 'vue' {
     readonly swapNeeded: UnwrapRef<typeof import('../../shared/utils/recipeSwap')['swapNeeded']>
     readonly swapNutritionRowsSchema: UnwrapRef<typeof import('./utils/nutrition')['swapNutritionRowsSchema']>
     readonly swapSlotResponseSchema: UnwrapRef<typeof import('./utils/mealPlan')['swapSlotResponseSchema']>
+    readonly syncPushSubscription: UnwrapRef<typeof import('./composables/usePushNotifications')['syncPushSubscription']>
     readonly syncRootColorScheme: UnwrapRef<typeof import('./composables/useAppTheme')['syncRootColorScheme']>
     readonly tipIngredientRowsSchema: UnwrapRef<typeof import('./utils/tip')['tipIngredientRowsSchema']>
     readonly tipRowsSchema: UnwrapRef<typeof import('./utils/tip')['tipRowsSchema']>
@@ -885,6 +915,7 @@ declare module 'vue' {
     readonly usePreferenceInsights: UnwrapRef<typeof import('./composables/usePreferenceInsights')['usePreferenceInsights']>
     readonly useProfile: UnwrapRef<typeof import('./composables/useProfile')['useProfile']>
     readonly useProfileSettings: UnwrapRef<typeof import('./composables/useProfileSettings')['useProfileSettings']>
+    readonly usePushNotifications: UnwrapRef<typeof import('./composables/usePushNotifications')['usePushNotifications']>
     readonly useRecipeNutrition: UnwrapRef<typeof import('./composables/useRecipeNutrition')['useRecipeNutrition']>
     readonly useRecipeRatings: UnwrapRef<typeof import('./composables/useRecipeRatings')['useRecipeRatings']>
     readonly useRecipeSwap: UnwrapRef<typeof import('./composables/useRecipeSwap')['useRecipeSwap']>

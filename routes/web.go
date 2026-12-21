@@ -12,6 +12,7 @@ import (
 	"app/handlers/pages"
 	"app/handlers/passwords"
 	"app/handlers/planapi"
+	"app/handlers/pwa"
 	"app/handlers/registrations"
 	"app/handlers/sessions"
 	"app/handlers/sociallogin"
@@ -31,6 +32,9 @@ func Web(route *routing.Router, cfg *config.Config) {
 	})
 
 	route.Get("/api/plan-adjustment/availability", planapi.AdjustmentAvailability)
+
+	// The service worker (X5), for guests too: the app is installed from any page.
+	route.Get("/sw.js", pwa.ServiceWorker)
 
 	// A reset link works signed in or not: the person may have signed in on this browser since asking for it.
 	route.Get("/reset-password/{token}", passwords.Edit).Name("password.reset")

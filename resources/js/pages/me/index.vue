@@ -27,6 +27,7 @@ async function handleSignOut() {
       <ProfileNameForm />
       <ProfileLanguageSetting />
       <ProfileThemeSetting />
+      <ProfilePushSetting />
       <v-card to="/me/preferences" variant="flat" border :class="$style.row">
         <v-list-item
           :title="t('profile.preferences.title')"
