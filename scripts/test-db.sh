@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the pgTAP tests (database/tests) on a plain PostgreSQL 16 server with pgTAP: creates a fresh database, applies
+# Runs the pgTAP tests (database/tests) on a plain PostgreSQL 18 server with pgTAP: creates a fresh database, applies
 # every migration with the app's own `migrate` command (the same path production takes), adds pgTAP
 # (database/tests/pgtap-setup.sql) and runs the tests with pg_prove. CI runs it; see README, "Testing and CI".
 #
