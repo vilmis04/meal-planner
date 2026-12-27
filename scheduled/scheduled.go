@@ -3,7 +3,8 @@
 // notice. The plan is an ordinary draft people change as they like.
 //
 // Running again is safe: create_scheduled_meal_plan() keeps one plan per schedule and period, and a plan an earlier
-// run made is left as it is (not generated again, and no one is told again). A run day that was missed is not caught
+// run made, or people made themselves for some of those days, is left as it is (not generated again, and no one is told
+// again). A plan someone deleted is not made again. A run day that was missed is not caught
 // up later.
 //
 // Reading the schedules is the one thing every schedule needs, so it failing fails the run. After that each schedule
@@ -32,10 +33,15 @@ const (
 	StatusCreated  Status = "created"
 	StatusExisting Status = "existing"
 	StatusDisabled Status = "disabled"
+	StatusSkipped  Status = "skipped"
 	StatusFailed   Status = "failed"
 )
 
-const scheduleDisabledMessage = "schedule_disabled"
+const (
+	scheduleDisabledMessage = "schedule_disabled"
+	// Someone deleted the plan the schedule made for this period.
+	periodSkippedMessage = "schedule_period_skipped"
+)
 
 // Run is a run's summary, as the cron route answered it.
 type Run struct {
@@ -44,6 +50,7 @@ type Run struct {
 	CreatedCount  int      `json:"createdCount"`
 	ExistingCount int      `json:"existingCount"`
 	DisabledCount int      `json:"disabledCount"`
+	SkippedCount  int      `json:"skippedCount"`
 	FailedCount   int      `json:"failedCount"`
 	Results       []Result `json:"results"`
 }
@@ -107,13 +114,16 @@ func CreatePlans(ctx context.Context, now time.Time) (Run, error) {
 			run.ExistingCount++
 		case StatusDisabled:
 			run.DisabledCount++
+		case StatusSkipped:
+			run.SkippedCount++
 		case StatusFailed:
 			run.FailedCount++
 		}
 	}
 
 	slog.InfoContext(ctx, "scheduled_plans_run", "scheduleCount", run.ScheduleCount, "createdCount", run.CreatedCount,
-		"existingCount", run.ExistingCount, "disabledCount", run.DisabledCount, "failedCount", run.FailedCount,
+		"existingCount", run.ExistingCount, "disabledCount", run.DisabledCount,
+		"skippedCount", run.SkippedCount, "failedCount", run.FailedCount,
 		"durationMs", time.Since(started).Milliseconds())
 
 	return run, nil
@@ -160,6 +170,11 @@ func runSchedule(ctx context.Context, generationStore *generation.Store, shoppin
 	if creation.Error != nil && creation.Error.Message == scheduleDisabledMessage {
 		logger.InfoContext(ctx, "scheduled_plan_disabled")
 		result.Status, result.StartDate, result.EndDate = StatusDisabled, "", ""
+		return result, true
+	}
+	if creation.Error != nil && creation.Error.Message == periodSkippedMessage {
+		logger.InfoContext(ctx, "scheduled_plan_skipped", "startDate", period.StartDate)
+		result.Status = StatusSkipped
 		return result, true
 	}
 	created, err := dataapi.Rows[[]struct {

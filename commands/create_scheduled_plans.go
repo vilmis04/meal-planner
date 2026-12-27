@@ -25,8 +25,8 @@ func (*CreateScheduledPlans) Run(ctx context.Context, c *console.Console) error 
 		return err
 	}
 
-	c.Info(fmt.Sprintf("%d schedules: %d plans created, %d existed, %d disabled, %d failed",
-		run.ScheduleCount, run.CreatedCount, run.ExistingCount, run.DisabledCount, run.FailedCount))
+	c.Info(fmt.Sprintf("%d schedules: %d plans created, %d existed, %d disabled, %d skipped, %d failed",
+		run.ScheduleCount, run.CreatedCount, run.ExistingCount, run.DisabledCount, run.SkippedCount, run.FailedCount))
 	if run.FailedCount > 0 {
 		return fmt.Errorf("%d scheduled plans failed; see the log", run.FailedCount)
 	}

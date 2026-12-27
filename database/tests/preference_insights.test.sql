@@ -74,7 +74,7 @@ insert into public.user_recipe_preferences (user_id, recipe_id, rating) values
   ('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-0000000000e1', 'hate');
 insert into created_plans values
   ('home', public.create_meal_plan('household', current_date, 3)),
-  ('hidden', public.create_meal_plan('household', current_date, 1, false)),
+  ('hidden', public.create_meal_plan('household', current_date + 14, 1, false)),
   ('swaps', public.create_meal_plan('household', current_date + 7, 3)),
   ('old', public.create_meal_plan('household', current_date - 100, 2));
 
@@ -163,7 +163,7 @@ select is((select count(*) from public.meal_plan_skips), 7::bigint, 'a refused s
 -- Monika's own plan, and a household plan Ana does not eat from.
 insert into created_plans values
   ('monika', public.create_meal_plan('individual', current_date, 1)),
-  ('without_ana', public.create_meal_plan('household', current_date, 1, true, true,
+  ('without_ana', public.create_meal_plan('household', current_date + 21, 1, true, true,
                                           array['00000000-0000-0000-0000-000000000002'::uuid]));
 select pg_temp.pick('monika', 0, 'dinner', '00000000-0000-0000-0000-0000000000e1');
 select pg_temp.pick('monika', 0, 'dinner', '00000000-0000-0000-0000-0000000000e6');

@@ -274,7 +274,8 @@
       "loadFailed": "The plan could not be loaded.",
       "invalidWorkdays": "Choose workdays from Monday to Sunday.",
       "invalidCooldownDays": "Choose how long recipes rest between plans.",
-      "olderLoadFailed": "Older plans could not be loaded. Try again."
+      "olderLoadFailed": "Older plans could not be loaded. Try again.",
+      "overlaps": "There is already a plan for some of these days. Choose other days, or delete that plan first."
     },
     "generation": {
       "workdays": "Workdays · batch meals go here first",
@@ -428,6 +429,18 @@
       "current": "Current",
       "upcoming": "Upcoming",
       "past": "Past"
+    },
+    "delete": {
+      "action": "Delete plan",
+      "title": "Delete the plan for {range}?",
+      "text": {
+        "household": "The plan and its shopping list are deleted for everyone in the household. This cannot be undone.",
+        "individual": "The plan and its shopping list are deleted. This cannot be undone."
+      },
+      "confirm": "Delete",
+      "cancel": "Cancel",
+      "done": "Plan deleted",
+      "failed": "The plan could not be deleted. Try again."
     }
   },
   "household": {

@@ -118,11 +118,11 @@ select throws_ok(
   format($$ insert into public.meal_plans (kind, household_id, start_date, day_count, schedule_id)
             values ('household', '00000000-0000-0000-0000-0000000000f1', '2026-11-16', 7, %L) $$,
          pg_temp.id_of('home')),
-  '23505', null, 'the database itself refuses a second plan for the schedule and start');
+  'P0001', 'plan_overlaps', 'the database itself refuses a second plan for the schedule and start');
 select lives_ok(
-  $$ insert into public.meal_plans (kind, household_id, start_date, day_count)
-     values ('household', '00000000-0000-0000-0000-0000000000f1', '2026-11-16', 7) $$,
-  'plans made by hand for the same days are not affected');
+  $$ insert into public.meal_plans (kind, user_id, start_date, day_count)
+     values ('individual', '00000000-0000-0000-0000-000000000003', '2026-11-16', 7) $$,
+  'a member''s own plan for the same days is not affected');
 
 -- A plan already there is left as it is
 update public.meal_plan_slots set recipe_id = '00000000-0000-0000-0000-0000000000e1'

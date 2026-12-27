@@ -9,6 +9,7 @@ const { t, locale } = useI18n();
 const route = useRoute();
 const {
   loadPlan,
+  deletePlan,
   updateSnackSettings,
   updateParticipants,
   setSlotRecipe,
@@ -443,6 +444,32 @@ async function applyAdjustment(constraints: PlanConstraints) {
   }
 }
 
+// Deleting is offered on a current or upcoming plan only: past plans are history (E6), which the cooldown reads.
+const isDeleteOpen = ref(false);
+const isDeleting = ref(false);
+
+async function confirmDelete() {
+  if (isSaving.value) {
+    return;
+  }
+
+  isSaving.value = true;
+  isDeleting.value = true;
+  const deleted = await deletePlan(id);
+  isDeleting.value = false;
+  isSaving.value = false;
+  isDeleteOpen.value = false;
+
+  if (deleted.isDeleted) {
+    show("plan.delete.done", "success");
+    await navigateTo("/plans");
+    return;
+  }
+  show(deleted.errorKey, "error");
+  // Someone else may have deleted it first: the page shows what is there now.
+  await refreshPlan();
+}
+
 async function generatePlan(mode: GenerationMode) {
   const current = plan.value;
   if (!current || isSaving.value) {
@@ -608,6 +635,30 @@ async function generatePlan(mode: GenerationMode) {
         />
       </div>
 
+      <v-btn
+        v-if="!isReadOnly"
+        variant="text"
+        color="error"
+        size="large"
+        prepend-icon="mdi-delete-outline"
+        :disabled="isSaving"
+        :class="$style.delete"
+        data-testid="plan-delete"
+        @click="isDeleteOpen = true"
+      >
+        {{ t("plan.delete.action") }}
+      </v-btn>
+      <LayoutConfirmDialog
+        v-model="isDeleteOpen"
+        icon="mdi-delete-outline"
+        :title="t('plan.delete.title', { range })"
+        :text="t(`plan.delete.text.${plan.kind}`)"
+        :confirm-label="t('plan.delete.confirm')"
+        :cancel-label="t('plan.delete.cancel')"
+        :is-busy="isDeleting"
+        @confirm="confirmDelete"
+      />
+
       <PlanAdjustDialog
         v-if="canAdjust"
         v-model="isAdjustOpen"
@@ -706,6 +757,11 @@ async function generatePlan(mode: GenerationMode) {
 }
 
 .generate {
+  text-transform: none;
+}
+
+.delete {
+  align-self: flex-start;
   text-transform: none;
 }
 

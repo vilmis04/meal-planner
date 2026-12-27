@@ -2,6 +2,7 @@ import type { GenerationMode } from "#shared/utils/mealPlan";
 import type { PlanConstraints } from "#shared/utils/planAdjustment.types";
 import type {
   CreateMealPlanResult,
+  DeleteMealPlanResult,
   GeneratePlanResult,
   HatedRecipesResult,
   MealPlan,
@@ -45,6 +46,17 @@ export function useMealPlans() {
       return { isCreated: false, errorKey: GENERIC_MEAL_PLAN_ERROR_KEY };
     }
     return { isCreated: true, id: id.data };
+  };
+
+  // Deletes the plan with its slots and shopping list, for everyone who shares it.
+  const deletePlan = async (id: string): Promise<DeleteMealPlanResult> => {
+    const { error } = await supabase.rpc("delete_meal_plan", { target_plan_id: id });
+
+    if (error) {
+      console.error("Deleting the plan failed", error);
+      return { isDeleted: false, errorKey: getPlanDeleteErrorKey(error) };
+    }
+    return { isDeleted: true };
   };
 
   // The plan list (E6) on the viewer's date `today`: the plans running or starting later, soonest first, and the
@@ -300,6 +312,7 @@ export function useMealPlans() {
 
   return {
     create,
+    deletePlan,
     loadOverview,
     loadPastPlans,
     loadRecentRecipes,

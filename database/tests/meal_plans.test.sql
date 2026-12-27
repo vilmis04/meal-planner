@@ -203,12 +203,12 @@ select throws_ok(
   'a household plan needs a household');
 select throws_ok(
   $$ insert into public.meal_plans (kind, user_id, household_id, start_date, day_count)
-     values ('individual', '00000000-0000-0000-0000-000000000004', '00000000-0000-0000-0000-0000000000f3', '2026-11-09', 7) $$,
+     values ('individual', '00000000-0000-0000-0000-000000000004', '00000000-0000-0000-0000-0000000000f3', '2027-02-01', 7) $$,
   '23514', 'new row for relation "meal_plans" violates check constraint "meal_plans_kind_owner"',
   'an individual plan has no household');
 select throws_ok(
   $$ insert into public.meal_plans (kind, user_id, start_date, day_count)
-     values ('individual', '00000000-0000-0000-0000-000000000004', '2026-11-09', 15) $$,
+     values ('individual', '00000000-0000-0000-0000-000000000004', '2027-02-01', 15) $$,
   '23514', 'new row for relation "meal_plans" violates check constraint "meal_plans_day_count_range"',
   'a plan has at most 14 days');
 

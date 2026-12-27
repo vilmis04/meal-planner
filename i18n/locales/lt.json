@@ -274,7 +274,8 @@
       "loadFailed": "Nepavyko įkelti plano.",
       "invalidWorkdays": "Pasirinkite darbo dienas nuo pirmadienio iki sekmadienio.",
       "invalidCooldownDays": "Pasirinkite, kiek laiko receptai ilsisi tarp planų.",
-      "olderLoadFailed": "Nepavyko įkelti senesnių planų. Bandykite dar kartą."
+      "olderLoadFailed": "Nepavyko įkelti senesnių planų. Bandykite dar kartą.",
+      "overlaps": "Kai kurioms iš šių dienų planas jau yra. Pasirinkite kitas dienas arba pirma ištrinkite tą planą."
     },
     "generation": {
       "workdays": "Darbo dienos · joms pirmiausia skiriami kelių dienų patiekalai",
@@ -428,6 +429,18 @@
       "current": "Vyksta",
       "upcoming": "Būsimas",
       "past": "Pasibaigęs"
+    },
+    "delete": {
+      "action": "Ištrinti planą",
+      "title": "Ištrinti planą ({range})?",
+      "text": {
+        "household": "Planas ir jo pirkinių sąrašas bus ištrinti visiems namų ūkio nariams. Šio veiksmo atšaukti negalėsite.",
+        "individual": "Planas ir jo pirkinių sąrašas bus ištrinti. Šio veiksmo atšaukti negalėsite."
+      },
+      "confirm": "Ištrinti",
+      "cancel": "Atšaukti",
+      "done": "Planas ištrintas",
+      "failed": "Nepavyko ištrinti plano. Bandykite dar kartą."
     }
   },
   "household": {

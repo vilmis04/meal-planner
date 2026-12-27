@@ -182,7 +182,7 @@ async function handleConfirm() {
       </v-btn>
     </section>
 
-    <HouseholdConfirmDialog
+    <LayoutConfirmDialog
       v-model="isDialogOpen"
       :icon="DIALOG_ICON[dialogKind]"
       :title="t(`household.members.dialog.${dialogKind}.title`, dialogParams)"

@@ -28,6 +28,7 @@ export type HatedRecipesResult = { status: "loaded"; hated: HatedRecipes } | { s
 export type SetSlotRecipeResult = { isSaved: true } | { isSaved: false; errorKey: string };
 
 export type CreateMealPlanResult = { isCreated: true; id: string } | { isCreated: false; errorKey: string };
+export type DeleteMealPlanResult = { isDeleted: true } | { isDeleted: false; errorKey: string };
 export type UpdateParticipantsResult = { isSaved: true } | { isSaved: false; errorKey: string };
 
 // Kept apart so the page can tell "no such plan, or not yours" from "could not ask".
