@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PickableRecipe, PlanSlotRef } from "./slotPicker";
 import {
+  applyViewerRatings,
   countSlotRecipes,
   filterSlotRecipes,
   getBatchDays,
@@ -8,6 +9,7 @@ import {
   getBatchTarget,
   getHateWarning,
   getRecentlyPlannedRecipes,
+  getSlotView,
   groupHatedRecipes,
   matchesRecipeFilters,
   createNameMatcher,
@@ -32,6 +34,38 @@ const RECIPES = [
 ];
 
 const ids = (recipes: PickableRecipe[]) => recipes.map((item) => item.id);
+
+describe("getSlotView", () => {
+  it("opens a planned recipe, also in a past plan", () => {
+    expect(getSlotView({ recipeId: "r1" }, false)).toBe("recipe");
+    expect(getSlotView({ recipeId: "r1" }, true)).toBe("recipe");
+  });
+
+  it("opens the picker for an empty slot", () => {
+    expect(getSlotView({ recipeId: null }, false)).toBe("picker");
+  });
+
+  it("opens nothing for an empty slot of a past plan", () => {
+    expect(getSlotView({ recipeId: null }, true)).toBeNull();
+  });
+});
+
+describe("applyViewerRatings", () => {
+  it("adds a recipe the viewer has come to hate, beside the others who do", () => {
+    expect(applyViewerRatings({ r1: ["ana"] }, { r1: "hate", r2: "hate" }, "me")).toEqual({
+      r1: ["ana", "me"],
+      r2: ["me"],
+    });
+  });
+
+  it("drops the viewer's hate once it is cleared or changed, and keeps everyone else's", () => {
+    expect(applyViewerRatings({ r1: ["me"], r2: ["me", "ana"] }, { r2: "enjoy" }, "me")).toEqual({ r2: ["ana"] });
+  });
+
+  it("does not count a viewer who was loaded as hating it twice", () => {
+    expect(applyViewerRatings({ r1: ["me"] }, { r1: "hate" }, "me")).toEqual({ r1: ["me"] });
+  });
+});
 
 describe("normalizeSearch", () => {
   it("drops case, Lithuanian accents and extra spaces", () => {

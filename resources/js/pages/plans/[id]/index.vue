@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { GenerationMode } from "#shared/utils/mealPlan";
 import type { PlanConstraints } from "#shared/utils/planAdjustment.types";
+import type { SlotView } from "#shared/utils/slotPicker.types";
 import type { MealPlanSlot, SnackSettings } from "~/types/mealPlan.types";
 
 defineOptions({ name: "PlanPage" });
@@ -176,12 +177,22 @@ const alongside = computed(() => {
   }
   return getPlanAlongside(plan.value, overlappingResult.value.plans, viewerId.value, today.value);
 });
-const hated = computed(() => (hatedResult.value?.status === "loaded" ? hatedResult.value.hated : null));
+// The viewer can rate a recipe opened from the plan, so their own hates follow their ratings once those are loaded.
+const hated = computed(() => {
+  if (hatedResult.value?.status !== "loaded") {
+    return null;
+  }
+  const loaded = hatedResult.value.hated;
+  const isViewerParticipant = viewerId.value !== null && plan.value?.participantIds.includes(viewerId.value);
+  return ratings.value && viewerId.value && isViewerParticipant
+    ? applyViewerRatings(loaded, ratings.value, viewerId.value)
+    : loaded;
+});
 const hatedFailed = computed(() => hatedResult.value?.status === "failed");
 const members = computed(() =>
   (household.value?.members ?? []).map((member) => ({ userId: member.userId, displayName: member.displayName })),
 );
-// "for Ana, Monika" in the picker: household plans only, in the household's member order.
+// "for Ana, Monika" above an opened slot: household plans only, in the household's member order.
 const participantNames = computed(() => {
   if (plan.value?.kind !== "household") {
     return [];
@@ -194,6 +205,18 @@ const planDays = computed(() => (plan.value ? getPlanDays(plan.value.startDate, 
 const pickerSlotId = ref<string | null>(null);
 const pickerSlot = computed(() => plan.value?.slots.find((slot) => slot.id === pickerSlotId.value) ?? null);
 const isPickerOpen = ref(false);
+// What the open frame shows: the slot's recipe, or the picker to choose one.
+const slotView = ref<SlotView>("picker");
+const slotContext = computed(() => {
+  const date = planDays.value[pickerSlot.value?.dayIndex ?? -1];
+  if (!date) {
+    return "";
+  }
+  const day = formatPlanDay(date, locale.value, { weekday: "short", day: "numeric", month: "short" });
+  return participantNames.value.length
+    ? t("plan.slot.headerFor", { day, names: formatList(participantNames.value, locale.value) })
+    : day;
+});
 // From 960px the picker shows the selected recipe in full beside its list (X4).
 const isPickerWide = useBreakpointUp("md");
 
@@ -220,15 +243,29 @@ const participantDiets = computed(() => {
 // "Not recent": read when the picker first opens, and again after the participants change. Null hides the filter.
 const recentRecipes = shallowRef<Map<string, string> | null>(null);
 
-function openPicker(slot: MealPlanSlot) {
-  pickerSlotId.value = slot.id;
-  isPickerOpen.value = true;
+function showPicker() {
+  slotView.value = "picker";
   const current = plan.value;
   if (current && recentRecipes.value === null) {
     loadRecentRecipes(current).then((recent) => {
       recentRecipes.value = recent;
     });
   }
+}
+
+function openSlot(slot: MealPlanSlot) {
+  const view = getSlotView(slot, isReadOnly.value);
+  if (view === null) {
+    return;
+  }
+  pickerSlotId.value = slot.id;
+  isPickerOpen.value = true;
+  if (view === "picker") {
+    showPicker();
+  } else {
+    slotView.value = view;
+  }
+  // The recipe shows the viewer's rating, and the picker filters by it.
   if (!isRatingLoaded.value) {
     loadRatings();
   }
@@ -619,7 +656,7 @@ async function generatePlan(mode: GenerationMode) {
           :is-read-only="isReadOnly"
           :nutrition="planNutrition"
           :class="$style.dayList"
-          @pick="openPicker"
+          @open="openSlot"
           @toggle-lock="toggleLock"
         />
         <PlanWeekGrid
@@ -630,7 +667,7 @@ async function generatePlan(mode: GenerationMode) {
           :is-read-only="isReadOnly"
           :nutrition="planNutrition"
           :class="$style.weekGrid"
-          @pick="openPicker"
+          @open="openSlot"
           @toggle-lock="toggleLock"
         />
       </div>
@@ -669,12 +706,21 @@ async function generatePlan(mode: GenerationMode) {
         @apply="applyAdjustment"
       />
 
-      <PlanSlotPicker v-if="pickerSlot" v-model="isPickerOpen" :busy="isSaving">
+      <PlanSlotPicker v-if="pickerSlot" v-model="isPickerOpen" :busy="isSaving" :is-narrow="slotView === 'recipe'">
+        <PlanSlotRecipePanel
+          v-if="slotView === 'recipe'"
+          :recipe-id="pickerSlot.recipeId"
+          :context="slotContext"
+          :can-change="!isReadOnly"
+          @change="showPicker"
+          @close="isPickerOpen = false"
+        />
         <PlanSlotPickerPanel
+          v-else
           :target="pickerSlot"
           :slots="plan.slots"
           :plan-days="planDays"
-          :participant-names="participantNames"
+          :context="slotContext"
           :recipes="recipes"
           :recipes-failed="recipesFailed"
           :hated="hated"

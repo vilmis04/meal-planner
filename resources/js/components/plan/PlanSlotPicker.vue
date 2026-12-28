@@ -1,14 +1,24 @@
 <script setup lang="ts">
-// The frame for choosing a recipe for a slot (E3): a bottom sheet on phones, and from 960px (md) a wide dialog with
-// the list beside the selected recipe (X4). The page puts PlanSlotPickerPanel inside it, wide from the same width.
+// The frame for a slot's recipe and for choosing another (E3): a bottom sheet on phones, a dialog from 960px (md). The
+// page puts PlanSlotRecipePanel or PlanSlotPickerPanel inside it and can go from one to the other while it is open.
 const isOpen = defineModel<boolean>({ required: true });
-const props = defineProps<{ busy?: boolean }>();
+const props = defineProps<{
+  busy?: boolean;
+  // The dialog as wide as one recipe reads well, instead of the picker's list beside the selected recipe (X4).
+  isNarrow?: boolean;
+}>();
 
 const mdAndUp = useBreakpointUp("md");
 </script>
 
 <template>
-  <v-dialog v-if="mdAndUp" v-model="isOpen" max-width="1200" height="min(820px, 90vh)" :persistent="props.busy">
+  <v-dialog
+    v-if="mdAndUp"
+    v-model="isOpen"
+    :max-width="props.isNarrow ? 720 : 1200"
+    height="min(820px, 90vh)"
+    :persistent="props.busy"
+  >
     <v-card :class="$style.card" rounded="lg">
       <slot />
     </v-card>

@@ -89,9 +89,10 @@ export function usePlanWeek(
   // The same "hate" warning as the picker, as an icon on a filled slot.
   const isHated = (recipeId: string | null): boolean => Boolean(recipeId && toValue(hated)?.[recipeId]?.length);
 
-  // The button's name says everything the slot shows: what it holds, its batch and the generator's note.
+  // The button's name says everything the slot shows: what it holds, its batch and the generator's note. It ends with
+  // what a tap does, as getSlotView() decides it.
   const getSlotLabel = (slot: MealPlanSlot, weekday: string): string => {
-    const open = t("plan.slot.open", {
+    const open = t(slot.recipeId ? "plan.slot.view" : "plan.slot.open", {
       meal: t(`recipes.mealType.${slot.mealType}`),
       day: weekday,
       recipe: slot.recipeId ? getRecipeName(slot.recipeId) : t("plan.detail.emptySlot"),

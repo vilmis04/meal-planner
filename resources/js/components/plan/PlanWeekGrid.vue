@@ -12,14 +12,14 @@ const props = defineProps<{
   recipes: DeepReadonly<RecipeSummary[]> | null;
   hated: HatedRecipes | null;
   disabled?: boolean;
-  // A past plan: its slots are shown, not chosen or locked.
+  // A past plan: its recipes can be opened, not changed or locked.
   isReadOnly?: boolean;
   // Calories and macros, once the user asks for them (F1): each cell's values and a row of day totals.
   nutrition?: PlanNutrition | null;
 }>();
 
 const emit = defineEmits<{
-  pick: [slot: MealPlanSlot];
+  open: [slot: MealPlanSlot];
   toggleLock: [slot: MealPlanSlot];
 }>();
 
@@ -68,7 +68,9 @@ const weeks = computed(() => {
   });
 });
 
-// A past plan's slot is plain text; any other slot is a button that opens the picker.
+// A slot is a button when a tap opens something; an empty slot of a past plan is plain text.
+const canOpen = (slot: MealPlanSlot): boolean => getSlotView(slot, props.isReadOnly) !== null;
+
 // With nutrition shown, the button's name also says the meal's values.
 const getLabel = (slot: MealPlanSlot, weekday: string, meal: MealNutrition | null): string => {
   const label = getSlotLabel(slot, weekday);
@@ -76,15 +78,15 @@ const getLabel = (slot: MealPlanSlot, weekday: string, meal: MealNutrition | nul
 };
 
 const getSlotAttributes = (slot: MealPlanSlot, weekday: string, meal: MealNutrition | null) =>
-  props.isReadOnly
-    ? { "data-testid": "plan-cell-view" }
-    : {
+  canOpen(slot)
+    ? {
         type: "button",
         disabled: props.disabled,
         "aria-label": getLabel(slot, weekday, meal),
         "data-testid": "plan-cell-button",
-        onClick: () => emit("pick", slot),
-      };
+        onClick: () => emit("open", slot),
+      }
+    : { "data-testid": "plan-cell-view" };
 </script>
 
 <template>
@@ -142,8 +144,8 @@ const getSlotAttributes = (slot: MealPlanSlot, weekday: string, meal: MealNutrit
             data-testid="plan-cell"
           >
             <component
-              :is="isReadOnly ? 'div' : 'button'"
-              :class="[$style.cellBody, { [$style.interactive]: !isReadOnly }]"
+              :is="canOpen(cell.slot) ? 'button' : 'div'"
+              :class="[$style.cellBody, { [$style.interactive]: canOpen(cell.slot) }]"
               v-bind="getSlotAttributes(cell.slot, cell.day.weekday, cell.meal)"
             >
               <span v-if="cell.slot.recipeId" :class="$style.recipe" data-testid="plan-cell-recipe">

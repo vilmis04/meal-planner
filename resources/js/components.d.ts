@@ -55,6 +55,7 @@ declare module 'vue' {
     PlanScheduleSettings: typeof import('./components/plan/PlanScheduleSettings.vue')['default']
     PlanSlotPicker: typeof import('./components/plan/PlanSlotPicker.vue')['default']
     PlanSlotPickerPanel: typeof import('./components/plan/PlanSlotPickerPanel.vue')['default']
+    PlanSlotRecipePanel: typeof import('./components/plan/PlanSlotRecipePanel.vue')['default']
     PlanSlotRecipePreview: typeof import('./components/plan/PlanSlotRecipePreview.vue')['default']
     PlanSnackSettings: typeof import('./components/plan/PlanSnackSettings.vue')['default']
     PlanWeekGrid: typeof import('./components/plan/PlanWeekGrid.vue')['default']

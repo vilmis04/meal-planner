@@ -15,7 +15,9 @@ import type {
   PlanHistoryTarget,
   RecipeFilter,
   RecipeFilterContext,
+  SlotView,
 } from "./slotPicker.types";
+import type { RecipeRating } from "./recipeRating";
 
 export interface PickableRecipe {
   id: string;
@@ -34,6 +36,15 @@ export interface PlanSlotRef {
 export interface PlanMemberRef {
   userId: string;
   displayName: string;
+}
+
+// What a tap on a slot opens. A planned recipe is read first and changed from there; an empty slot goes straight to
+// the picker. Null when there is nothing to open: an empty slot of a past plan, which can only be read.
+export function getSlotView({ recipeId }: Pick<PlanSlotRef, "recipeId">, isReadOnly: boolean): SlotView | null {
+  if (recipeId !== null) {
+    return "recipe";
+  }
+  return isReadOnly ? null : "picker";
 }
 
 // Lower case without accents, so "kiausiniai" finds "Kiaušiniai" and "SRIUBA" finds "sriuba".
@@ -175,6 +186,28 @@ export function groupHatedRecipes(rows: readonly { recipeId: string; userId: str
     }
   }
   return grouped;
+}
+
+// The loaded hates with the viewer's own brought up to date with their ratings, so rating a recipe from the plan
+// shows in its warnings at once. Everyone else's ratings are private and stay as they were loaded.
+export function applyViewerRatings(
+  hated: Readonly<Record<string, readonly string[]>>,
+  ratings: Readonly<Record<string, RecipeRating>>,
+  viewerId: string,
+): Record<string, string[]> {
+  const updated: Record<string, string[]> = {};
+  for (const [recipeId, userIds] of Object.entries(hated)) {
+    const others = userIds.filter((userId) => userId !== viewerId);
+    if (others.length) {
+      updated[recipeId] = others;
+    }
+  }
+  for (const [recipeId, rating] of Object.entries(ratings)) {
+    if (rating === "hate") {
+      updated[recipeId] = [...(updated[recipeId] ?? []), viewerId];
+    }
+  }
+  return updated;
 }
 
 export interface HateWarning {

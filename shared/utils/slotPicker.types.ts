@@ -2,7 +2,10 @@ import type { Diet, Protein } from "./diet";
 import type { MealType } from "./mealFilter";
 import type { RECIPE_FILTERS } from "./slotPicker";
 
-export type RecipeFilter = (typeof RECIPE_FILTERS)[number];
+// What opening a slot shows: the recipe it holds, or the recipes it could hold.
+export type SlotView = "recipe" | "picker";
+
+export type RecipeFilter =(typeof RECIPE_FILTERS)[number];
 
 export interface FilterableRecipe {
   id: string;

@@ -134,6 +134,7 @@ declare global {
   const allowedProteins: typeof import('../../shared/utils/diet').allowedProteins
   const applyRemoteShoppingItemChange: typeof import('./utils/shoppingListLiveMerge').applyRemoteShoppingItemChange
   const applySwap: typeof import('../../shared/utils/recipeSwap').applySwap
+  const applyViewerRatings: typeof import('../../shared/utils/slotPicker').applyViewerRatings
   const buildPlanAdjustmentPrompt: typeof import('../../shared/utils/planAdjustment').buildPlanAdjustmentPrompt
   const buildShoppingList: typeof import('../../shared/utils/shoppingList').buildShoppingList
   const buildSwapPrompt: typeof import('../../shared/utils/proteinSwap').buildSwapPrompt
@@ -235,6 +236,7 @@ declare global {
   const getShoppingListShopGroups: typeof import('./utils/shoppingListShopHints').getShoppingListShopGroups
   const getShoppingListView: typeof import('../../shared/utils/shoppingList').getShoppingListView
   const getSlotErrorKey: typeof import('./utils/getMealPlanErrorKey').getSlotErrorKey
+  const getSlotView: typeof import('../../shared/utils/slotPicker').getSlotView
   const getStillLikedMeals: typeof import('./utils/preferenceInsights').getStillLikedMeals
   const getSwapErrorKey: typeof import('./utils/getMealPlanErrorKey').getSwapErrorKey
   const getTipStartIndex: typeof import('../../shared/utils/tips').getTipStartIndex
@@ -523,7 +525,7 @@ declare global {
   export type { PickableRecipe, PlanSlotRef, PlanMemberRef, BatchTarget, HateWarning } from '../../shared/utils/slotPicker'
   import('../../shared/utils/slotPicker')
   // @ts-ignore
-  export type { RecipeFilter, FilterableRecipe, RecipeFilterContext, PlanHistoryEntry, PlanHistoryTarget } from '../../shared/utils/slotPicker.types'
+  export type { SlotView, RecipeFilter, FilterableRecipe, RecipeFilterContext, PlanHistoryEntry, PlanHistoryTarget } from '../../shared/utils/slotPicker.types'
   import('../../shared/utils/slotPicker.types')
   // @ts-ignore
   export type { TaggedTip, TipIngredient, RecipeTipMatch } from '../../shared/utils/tips.types'
@@ -654,6 +656,7 @@ declare module 'vue' {
     readonly allowedProteins: UnwrapRef<typeof import('../../shared/utils/diet')['allowedProteins']>
     readonly applyRemoteShoppingItemChange: UnwrapRef<typeof import('./utils/shoppingListLiveMerge')['applyRemoteShoppingItemChange']>
     readonly applySwap: UnwrapRef<typeof import('../../shared/utils/recipeSwap')['applySwap']>
+    readonly applyViewerRatings: UnwrapRef<typeof import('../../shared/utils/slotPicker')['applyViewerRatings']>
     readonly buildPlanAdjustmentPrompt: UnwrapRef<typeof import('../../shared/utils/planAdjustment')['buildPlanAdjustmentPrompt']>
     readonly buildShoppingList: UnwrapRef<typeof import('../../shared/utils/shoppingList')['buildShoppingList']>
     readonly callOnce: UnwrapRef<typeof import('~/compat/state')['callOnce']>
@@ -751,6 +754,7 @@ declare module 'vue' {
     readonly getShoppingListShopGroups: UnwrapRef<typeof import('./utils/shoppingListShopHints')['getShoppingListShopGroups']>
     readonly getShoppingListView: UnwrapRef<typeof import('../../shared/utils/shoppingList')['getShoppingListView']>
     readonly getSlotErrorKey: UnwrapRef<typeof import('./utils/getMealPlanErrorKey')['getSlotErrorKey']>
+    readonly getSlotView: UnwrapRef<typeof import('../../shared/utils/slotPicker')['getSlotView']>
     readonly getStillLikedMeals: UnwrapRef<typeof import('./utils/preferenceInsights')['getStillLikedMeals']>
     readonly getSwapErrorKey: UnwrapRef<typeof import('./utils/getMealPlanErrorKey')['getSwapErrorKey']>
     readonly getTipStartIndex: UnwrapRef<typeof import('../../shared/utils/tips')['getTipStartIndex']>
