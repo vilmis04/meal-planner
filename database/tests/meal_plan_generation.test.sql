@@ -65,7 +65,7 @@ select results_eq(
   $$ values ('{1,6,7}'::smallint[], 0::smallint) $$,
   'chosen workdays are stored sorted without repeats, and the cooldown can be off');
 select ok(
-  public.create_meal_plan('individual', '2026-11-16', 2, true, true, null, '{}') is not null,
+  public.create_meal_plan('individual', '2026-12-07', 2, true, true, null, '{}') is not null,
   'a plan can have no workdays');
 select throws_ok(
   $$ select public.create_meal_plan('individual', '2026-11-16', 2, true, true, null, array[0, 1]) $$,

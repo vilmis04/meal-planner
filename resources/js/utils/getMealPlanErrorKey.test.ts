@@ -9,6 +9,7 @@ import {
   LOCK_SAVE_FAILED_KEY,
   MEAL_PLAN_ERROR_KEY_BY_MESSAGE,
   PARTICIPANTS_SAVE_FAILED_KEY,
+  PLAN_DELETE_FAILED_KEY,
   SLOT_ERROR_KEY_BY_MESSAGE,
   SLOT_SAVE_FAILED_KEY,
   SWAP_ERROR_KEY_BY_STATUS,
@@ -17,6 +18,7 @@ import {
   getLockErrorKey,
   getMealPlanErrorKey,
   getParticipantsErrorKey,
+  getPlanDeleteErrorKey,
   getSlotErrorKey,
   getSwapErrorKey,
 } from "./getMealPlanErrorKey";
@@ -38,6 +40,11 @@ describe("getMealPlanErrorKey", () => {
     expect(getParticipantsErrorKey({ message: "no_participants" })).toBe("plan.errors.noParticipants");
     expect(getParticipantsErrorKey({ message: "participant_not_member" })).toBe("plan.errors.participantNotMember");
     expect(getParticipantsErrorKey({ message: "plan_not_found" })).toBe(PARTICIPANTS_SAVE_FAILED_KEY);
+  });
+
+  it("reads a plan that is already gone as not available, and any other failed delete as a failure", () => {
+    expect(getPlanDeleteErrorKey({ message: "plan_not_found" })).toBe("plan.errors.notFound");
+    expect(getPlanDeleteErrorKey({ message: "connection reset" })).toBe(PLAN_DELETE_FAILED_KEY);
   });
 
   it.each(Object.entries(SLOT_ERROR_KEY_BY_MESSAGE))("maps the slot message %s to %s", (message, key) => {
@@ -88,6 +95,7 @@ describe("getMealPlanErrorKey", () => {
     ...Object.values(SLOT_ERROR_KEY_BY_MESSAGE),
     GENERIC_MEAL_PLAN_ERROR_KEY,
     PARTICIPANTS_SAVE_FAILED_KEY,
+    PLAN_DELETE_FAILED_KEY,
     SLOT_SAVE_FAILED_KEY,
   ])(
     "has %s in English and Lithuanian",

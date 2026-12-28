@@ -107,6 +107,7 @@ As a user I want to create an empty plan for a date range.
 - Option "exclude snacks from the shopping list" (default off) and option to skip snack slots entirely; both can be changed later.
 - Household plans require membership; individual plans are visible to me only.
 - Built as `meal_plans` + `meal_plan_slots`, created only through `create_meal_plan()` (see README, "Meal plans"). Skipped snack slots are kept and hidden; the start date defaults to next Monday.
+- One plan per household and day, and one individual plan per person and day: a second one is refused, by hand or by a schedule (see README, "Meal plans").
 
 ### E2. Choose participants (S, Phase 2)
 As a household member I want to pick who participates in a plan.
@@ -149,7 +150,14 @@ As a user I want to view current, upcoming, and past plans.
 As a member I want my own plan for a week I do not join the household plan.
 - Participant editing in E2 can remove me; I can then create an individual plan for the same dates.
 - Both plans exist side by side and each has its own shopping list.
-- Built as plain plans for the same days: `create_meal_plan()` never refused overlaps, so there is no migration (`supabase/tests/meal_plan_alongside.test.sql`). A household plan the viewer does not eat from offers "Create my own plan", which opens New plan with its days (from today for a running plan); their own plan points back to the household plan, as a warning if they still eat from it; the list says "without you" and the home card prefers a plan the viewer eats from (`getPlanAlongside()`, `getFeaturedPlan()` in `shared/utils/planAlongside.ts`, see README, "Plans side by side"). Shopping lists do not exist yet: each plan keeps its own participants and servings, so G2 builds one list per plan.
+- Built as plain plans for the same days: `create_meal_plan()` refuses overlaps between plans of the same owner only (`supabase/tests/meal_plan_alongside.test.sql`). A household plan the viewer does not eat from offers "Create my own plan", which opens New plan with its days (from today for a running plan); their own plan points back to the household plan, as a warning if they still eat from it; the list says "without you" and the home card prefers a plan the viewer eats from (`getPlanAlongside()`, `getFeaturedPlan()` in `shared/utils/planAlongside.ts`, see README, "Plans side by side"). Shopping lists do not exist yet: each plan keeps its own participants and servings, so G2 builds one list per plan.
+
+### E8. Delete a plan (S)
+As a user I want to delete a plan I do not need.
+- Any member can delete a household plan; an individual plan is its owner's. The app asks first, since it cannot be undone.
+- Current and upcoming plans only; past plans are kept as history.
+- A scheduled plan that was deleted is not made again for the same period.
+- Built as `delete_meal_plan()` and "Delete plan" on the plan page (see README, "Meal plans").
 
 ---
 

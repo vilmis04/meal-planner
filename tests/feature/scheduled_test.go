@@ -47,3 +47,58 @@ func TestScheduledPlansAreMadeOnceOnTheRunDay(t *testing.T) {
 		t.Fatalf("items on ada's scheduled list = %d (%v), want some", listed, err)
 	}
 }
+
+func TestScheduledPlansLeaveDeletedAndCoveredPeriodsAlone(t *testing.T) {
+	client := tests.New(t)
+	client.PostJSON("/register", map[string]string{"email": "ada@example.com", "password": "correct horse"}).AssertOK()
+	ctx := client.Context()
+	today := int(time.Now().UTC().Weekday())
+	if today == 0 {
+		today = 7
+	}
+	if _, err := db.Exec(ctx, `
+		insert into public.plan_schedules (kind, user_id, is_enabled, create_weekday, start_weekday, day_count, time_zone)
+		select 'individual', id, true, ?, 1, 3, 'UTC' from auth.users where email = 'ada@example.com'`, today); err != nil {
+		t.Fatal(err)
+	}
+
+	client.Command("plans:create-scheduled").AssertSuccessful().AssertErrorOutputContains("1 plans created")
+	planID, err := db.SelectOne[string](ctx, "select id::text from public.meal_plans")
+	if err != nil {
+		t.Fatal(err)
+	}
+	startDate, err := db.SelectOne[string](ctx, "select start_date::text from public.meal_plans")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// The message the gateway refuses the call with; empty when it went through.
+	call := func(function string, arguments map[string]any) string {
+		answer := client.PostJSON("/data/rpc/"+function, arguments).JSON[gatewayAnswer[any]]()
+		if answer.Error != nil {
+			return answer.Error.Message
+		}
+		return ""
+	}
+	deletion := map[string]any{"target_plan_id": planID}
+	if message := call("delete_meal_plan", deletion); message != "" {
+		t.Fatalf("deleting the plan: %s", message)
+	}
+	if message := call("delete_meal_plan", deletion); message != "plan_not_found" {
+		t.Fatalf("deleting it again: %q, want plan_not_found", message)
+	}
+	client.Command("plans:create-scheduled").AssertSuccessful().AssertErrorOutputContains("0 plans created, 0 existed, 0 disabled, 1 skipped")
+
+	// The schedule forgets the deleted period, but now a plan made by hand covers its days.
+	if _, err := db.Exec(ctx, "update public.plan_schedules set skipped_start_date = null"); err != nil {
+		t.Fatal(err)
+	}
+	plan := map[string]any{"plan_kind": "individual", "plan_start_date": startDate, "plan_day_count": 7}
+	if message := call("create_meal_plan", plan); message != "" {
+		t.Fatalf("creating a plan by hand: %s", message)
+	}
+	if message := call("create_meal_plan", plan); message != "plan_overlaps" {
+		t.Fatalf("creating a second plan for the days: %q, want plan_overlaps", message)
+	}
+	client.Command("plans:create-scheduled").AssertSuccessful().AssertErrorOutputContains("0 plans created, 1 existed")
+}

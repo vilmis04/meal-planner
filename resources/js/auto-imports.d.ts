@@ -81,6 +81,7 @@ declare global {
   const PLAN_DAY_COUNT_DEFAULT: typeof import('../../shared/utils/mealPlan').PLAN_DAY_COUNT_DEFAULT
   const PLAN_DAY_COUNT_MAX: typeof import('../../shared/utils/mealPlan').PLAN_DAY_COUNT_MAX
   const PLAN_DAY_COUNT_MIN: typeof import('../../shared/utils/mealPlan').PLAN_DAY_COUNT_MIN
+  const PLAN_DELETE_FAILED_KEY: typeof import('./utils/getMealPlanErrorKey').PLAN_DELETE_FAILED_KEY
   const PLAN_KINDS: typeof import('../../shared/utils/mealPlan').PLAN_KINDS
   const PLAN_NOTIFICATION_COLUMNS: typeof import('./utils/planNotification').PLAN_NOTIFICATION_COLUMNS
   const PLAN_NOTIFICATION_LIMIT: typeof import('./utils/planNotification').PLAN_NOTIFICATION_LIMIT
@@ -212,6 +213,7 @@ declare global {
   const getPlanAlongside: typeof import('../../shared/utils/planAlongside').getPlanAlongside
   const getPlanAmount: typeof import('../../shared/utils/shoppingItemEdit').getPlanAmount
   const getPlanDays: typeof import('../../shared/utils/mealPlan').getPlanDays
+  const getPlanDeleteErrorKey: typeof import('./utils/getMealPlanErrorKey').getPlanDeleteErrorKey
   const getPlanEndDate: typeof import('../../shared/utils/mealPlan').getPlanEndDate
   const getPlanNutrition: typeof import('../../shared/utils/nutrition').getPlanNutrition
   const getPlanScheduleErrorKey: typeof import('./utils/getPlanScheduleErrorKey').getPlanScheduleErrorKey
@@ -603,6 +605,7 @@ declare module 'vue' {
     readonly PLAN_DAY_COUNT_DEFAULT: UnwrapRef<typeof import('../../shared/utils/mealPlan')['PLAN_DAY_COUNT_DEFAULT']>
     readonly PLAN_DAY_COUNT_MAX: UnwrapRef<typeof import('../../shared/utils/mealPlan')['PLAN_DAY_COUNT_MAX']>
     readonly PLAN_DAY_COUNT_MIN: UnwrapRef<typeof import('../../shared/utils/mealPlan')['PLAN_DAY_COUNT_MIN']>
+    readonly PLAN_DELETE_FAILED_KEY: UnwrapRef<typeof import('./utils/getMealPlanErrorKey')['PLAN_DELETE_FAILED_KEY']>
     readonly PLAN_KINDS: UnwrapRef<typeof import('../../shared/utils/mealPlan')['PLAN_KINDS']>
     readonly PLAN_NOTIFICATION_COLUMNS: UnwrapRef<typeof import('./utils/planNotification')['PLAN_NOTIFICATION_COLUMNS']>
     readonly PLAN_NOTIFICATION_LIMIT: UnwrapRef<typeof import('./utils/planNotification')['PLAN_NOTIFICATION_LIMIT']>
@@ -726,6 +729,7 @@ declare module 'vue' {
     readonly getPlanAlongside: UnwrapRef<typeof import('../../shared/utils/planAlongside')['getPlanAlongside']>
     readonly getPlanAmount: UnwrapRef<typeof import('../../shared/utils/shoppingItemEdit')['getPlanAmount']>
     readonly getPlanDays: UnwrapRef<typeof import('../../shared/utils/mealPlan')['getPlanDays']>
+    readonly getPlanDeleteErrorKey: UnwrapRef<typeof import('./utils/getMealPlanErrorKey')['getPlanDeleteErrorKey']>
     readonly getPlanEndDate: UnwrapRef<typeof import('../../shared/utils/mealPlan')['getPlanEndDate']>
     readonly getPlanNutrition: UnwrapRef<typeof import('../../shared/utils/nutrition')['getPlanNutrition']>
     readonly getPlanScheduleErrorKey: UnwrapRef<typeof import('./utils/getPlanScheduleErrorKey')['getPlanScheduleErrorKey']>

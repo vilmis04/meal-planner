@@ -1,8 +1,9 @@
 export const GENERIC_MEAL_PLAN_ERROR_KEY = "plan.errors.createFailed";
 export const PARTICIPANTS_SAVE_FAILED_KEY = "plan.participants.saveFailed";
 
-// Messages raised by create_meal_plan() (database/migrations/sql/20261106000000_create_meal_plans.sql) and by the
-// participant rules (database/migrations/sql/20261107000000_add_meal_plan_participants.sql).
+// Messages raised by create_meal_plan() (database/migrations/sql/20261106000000_create_meal_plans.sql) by the
+// participant rules (database/migrations/sql/20261107000000_add_meal_plan_participants.sql) and by the overlap check
+// (database/migrations/sql/20261227000000_add_meal_plan_deletion_and_overlap_check.sql).
 export const MEAL_PLAN_ERROR_KEY_BY_MESSAGE: Readonly<Record<string, string>> = {
   not_in_household: "plan.errors.notInHousehold",
   invalid_day_count: "plan.errors.invalidDayCount",
@@ -12,7 +13,15 @@ export const MEAL_PLAN_ERROR_KEY_BY_MESSAGE: Readonly<Record<string, string>> = 
   participant_not_member: "plan.errors.participantNotMember",
   invalid_workdays: "plan.errors.invalidWorkdays",
   invalid_cooldown_days: "plan.errors.invalidCooldownDays",
+  plan_overlaps: "plan.errors.overlaps",
 };
+
+export const PLAN_DELETE_FAILED_KEY = "plan.delete.failed";
+
+// Deleting a plan: someone else may have deleted it first.
+export function getPlanDeleteErrorKey({ message }: { message: string }): string {
+  return message === "plan_not_found" ? "plan.errors.notFound" : PLAN_DELETE_FAILED_KEY;
+}
 
 export const SLOT_SAVE_FAILED_KEY = "plan.slot.saveFailed";
 

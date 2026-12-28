@@ -38,7 +38,7 @@ select results_eq(
             ('00000000-0000-0000-0000-000000000003'::uuid) $$,
   'every current member takes part by default');
 select ok(
-  public.create_meal_plan('household', '2026-11-09', 5, true, true, array['00000000-0000-0000-0000-000000000002'::uuid])
+  public.create_meal_plan('household', '2026-11-16', 5, true, true, array['00000000-0000-0000-0000-000000000002'::uuid])
     is not null,
   'Monika creates a household plan for herself only');
 select results_eq(
@@ -47,7 +47,7 @@ select results_eq(
   $$ values ('00000000-0000-0000-0000-000000000002'::uuid) $$,
   'only the ticked member takes part');
 select ok(
-  public.create_meal_plan('household', '2026-11-09', 4, true, true, array[
+  public.create_meal_plan('household', '2026-11-23', 4, true, true, array[
     '00000000-0000-0000-0000-000000000002'::uuid, '00000000-0000-0000-0000-000000000002'::uuid, null]) is not null,
   'a repeated or empty id is ignored');
 select is(
