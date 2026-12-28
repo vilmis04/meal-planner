@@ -198,6 +198,8 @@
     },
     "slot": {
       "open": "{meal} on {day}: {recipe}. Choose a recipe",
+      "view": "{meal} on {day}: {recipe}. View recipe",
+      "change": "Change recipe",
       "headerFor": "{day} · for {names}",
       "title": {
         "breakfast": "Choose breakfast",

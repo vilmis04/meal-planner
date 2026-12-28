@@ -198,6 +198,8 @@
     },
     "slot": {
       "open": "{meal}, {day}: {recipe}. Pasirinkti receptą",
+      "view": "{meal}, {day}: {recipe}. Peržiūrėti receptą",
+      "change": "Keisti receptą",
       "headerFor": "{day} · {names}",
       "title": {
         "breakfast": "Pasirinkite pusryčius",

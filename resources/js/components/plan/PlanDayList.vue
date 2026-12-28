@@ -9,14 +9,14 @@ const props = defineProps<{
   recipes: DeepReadonly<RecipeSummary[]> | null;
   hated: HatedRecipes | null;
   disabled?: boolean;
-  // A past plan (E6): its slots are shown, not chosen or locked.
+  // A past plan (E6): its recipes can be opened, not changed or locked.
   isReadOnly?: boolean;
   // Calories and macros, once the user asks for them (F1); null keeps them hidden.
   nutrition?: PlanNutrition | null;
 }>();
 
 const emit = defineEmits<{
-  pick: [slot: MealPlanSlot];
+  open: [slot: MealPlanSlot];
   toggleLock: [slot: MealPlanSlot];
 }>();
 
@@ -45,7 +45,9 @@ const getToneClass = (slotId: string): string | null => {
   return tone ? (style[tone] ?? null) : null;
 };
 
-// A past plan's slot is plain text; any other slot is a button that opens the picker.
+// A slot is a button when a tap opens something; an empty slot of a past plan is plain text.
+const canOpen = (slot: MealPlanSlot): boolean => getSlotView(slot, props.isReadOnly) !== null;
+
 // With nutrition shown, the button's name also says the meal's values.
 const getLabel = (slot: MealPlanSlot, weekday: string, meal: MealNutrition | null): string => {
   const label = getSlotLabel(slot, weekday);
@@ -53,15 +55,15 @@ const getLabel = (slot: MealPlanSlot, weekday: string, meal: MealNutrition | nul
 };
 
 const getSlotAttributes = (slot: MealPlanSlot, weekday: string, meal: MealNutrition | null) =>
-  props.isReadOnly
-    ? { "data-testid": "plan-slot-view" }
-    : {
+  canOpen(slot)
+    ? {
         type: "button",
         disabled: props.disabled,
         "aria-label": getLabel(slot, weekday, meal),
         "data-testid": "plan-slot-button",
-        onClick: () => emit("pick", slot),
-      };
+        onClick: () => emit("open", slot),
+      }
+    : { "data-testid": "plan-slot-view" };
 </script>
 
 <template>
@@ -93,8 +95,8 @@ const getSlotAttributes = (slot: MealPlanSlot, weekday: string, meal: MealNutrit
               data-testid="plan-slot"
             >
               <component
-                :is="isReadOnly ? 'div' : 'button'"
-                :class="[$style.slot, { [$style.interactive]: !isReadOnly }]"
+                :is="canOpen(slot) ? 'button' : 'div'"
+                :class="[$style.slot, { [$style.interactive]: canOpen(slot) }]"
                 v-bind="getSlotAttributes(slot, day.weekday, meal)"
               >
                 <span :class="$style.text">

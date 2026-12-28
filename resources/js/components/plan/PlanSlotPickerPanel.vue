@@ -12,8 +12,8 @@ const props = defineProps<{
   slots: readonly MealPlanSlot[];
   // The plan's dates, by day index ("YYYY-MM-DD").
   planDays: readonly string[];
-  // Who eats from the plan, for the header ("for Ana, Monika"); empty hides it.
-  participantNames: readonly string[];
+  // The slot's day, and who eats from a household plan: "Tue 3 Nov · for Ana, Monika".
+  context: string;
   recipes: DeepReadonly<RecipeSummary[]> | null;
   recipesFailed: boolean;
   // Null while loading or after a failed load (hatedFailed tells them apart).
@@ -51,14 +51,6 @@ const weekday = (dayIndex: number): string => {
   const date = props.planDays[dayIndex];
   return date ? formatShortWeekday(date, locale.value) : "";
 };
-
-const header = computed(() => {
-  const date = props.planDays[props.target.dayIndex] ?? "";
-  const day = formatPlanDay(date, locale.value, { weekday: "short", day: "numeric", month: "short" });
-  return props.participantNames.length
-    ? t("plan.slot.headerFor", { day, names: formatNames(props.participantNames) })
-    : day;
-});
 
 const formatNames = (items: readonly string[]): string => formatList(items, locale.value);
 
@@ -222,6 +214,11 @@ function confirmPending(fillAll: boolean) {
 }
 
 const list = useTemplateRef<HTMLElement>("list");
+const title = useTemplateRef<HTMLElement>("title");
+
+// "Change recipe" is gone once the picker replaces the recipe, so keyboard and screen reader users continue from the
+// picker's title. Not the search field: focusing it would open the keyboard on phones.
+onMounted(() => title.value?.focus({ preventScroll: true }));
 
 // A new slot starts with an empty search and no pending batch. So does a swapped one, scrolled to the top, where
 // its new recipe is shown as the current choice.
@@ -242,8 +239,8 @@ watch(
     <div :class="$style.chooser">
     <header :class="$style.header">
       <div :class="$style.heading">
-        <span :class="$style.context" data-testid="slot-picker-context">{{ header }}</span>
-        <h2 :class="$style.title">{{ t(`plan.slot.title.${target.mealType}`) }}</h2>
+        <span :class="$style.context" data-testid="slot-picker-context">{{ context }}</span>
+        <h2 ref="title" tabindex="-1" :class="$style.title">{{ t(`plan.slot.title.${target.mealType}`) }}</h2>
       </div>
       <v-btn
         icon="mdi-close"
@@ -445,7 +442,14 @@ watch(
     </footer>
   </div>
 
-    <PlanSlotRecipePreview v-if="isWide" :recipe-id="previewRecipeId">
+    <PlanSlotRecipePreview
+      v-if="isWide"
+      id="slot-picker-preview"
+      :recipe-id="previewRecipeId"
+      :class="$style.preview"
+      :aria-label="t('plan.slot.preview.label')"
+      data-testid="slot-picker-preview"
+    >
       <template #actions>
         <span v-if="previewRecipeId === target.recipeId" :class="$style.previewCurrent" data-testid="slot-picker-preview-current">
           <v-icon icon="mdi-check-circle" color="primary" size="18" aria-hidden="true" />
@@ -515,6 +519,10 @@ watch(
   height: 100%;
 }
 
+.preview {
+  border-left: 1px solid rgb(var(--v-theme-border));
+}
+
 .previewed {
   box-shadow: inset 0 0 0 2px rgba(var(--v-theme-primary), 0.5);
 }
@@ -553,6 +561,7 @@ watch(
   margin: 0;
   font-size: 20px;
   font-weight: 700;
+  outline: none;
 }
 
 .notice {
